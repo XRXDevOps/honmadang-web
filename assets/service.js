@@ -59,28 +59,22 @@ export function createService(config, { fetch: send = (...a) => fetch(...a) } = 
       } catch { return false; }
     },
     /**
-     * 첫 화면의 「내 계정」에 보일 값. 닉네임을 못 받으면 null이고, 나머지는 받지 못한 값만 빠진다.
-     * 이 요청들은 서버가 그날의 첫 접속으로 센다(하루 첫 접속 엽전, 접속 선물).
+     * 첫 화면의 「내 계정」에 보일 값. 서버는 읽기만 하고 그날의 첫 접속으로 세지 않는다.
+     * status: "ready", "unknown"(아직 게임을 시작하지 않은 계정), "error". 서버가 읽지 못한 값은 null로 온다.
      */
     async account(api, token) {
-      const read = async (path) => {
-        try {
-          const response = await call(api, path, token);
-          return response.ok ? await response.json() : null;
-        } catch { return null; }
-      };
-      const me = await read("/api/me");
-      if (!me?.nickname) return null;
-      const [wallet, cards, history] = await Promise.all(["/api/wallet", "/api/cards", "/api/history"].map(read));
-      const count = (value) => Number.isSafeInteger(value) ? value : null;
-      return {
-        nickname: String(me.nickname), number: me.number > 0 ? String(me.number).padStart(4, "0") : null, portrait: me.profileKey,
-        rank: me.ranked?.record ? { tier: me.ranked.record.tierKey, step: me.ranked.record.stepKey } : null,
-        matchesLeft: count(me.rank?.remainingQuickMatches) ?? 0,
-        coins: count(wallet?.balance),
-        cards: cards && count(Object.values(cards).reduce((sum, copies) => sum + copies, 0)),
-        wins: count(history?.wins), losses: count(history?.losses)
-      };
+      try {
+        const response = await call(api, "/api/me/summary", token);
+        if (response.status === 404) return { status: "unknown" };
+        if (!response.ok) return { status: "error" };
+        const { nickname, number, profileKey, balance, cardCount, wins, losses, rank } = await response.json();
+        const count = (value) => Number.isSafeInteger(value) ? value : null;
+        return { status: "ready", info: {
+          nickname: nickname ?? null, number: number > 0 ? String(number).padStart(4, "0") : null, portrait: profileKey ?? null,
+          coins: count(balance), cards: count(cardCount), wins: count(wins), losses: count(losses),
+          tier: rank?.tierKey ?? null, step: rank?.stepKey ?? null, matchesLeft: count(rank?.remainingQuickMatches)
+        } };
+      } catch { return { status: "error" }; }
     },
     /** true: 지워짐, "busy": 대전 중, false: 실패 */
     async deleteAccount(api, token) {
