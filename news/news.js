@@ -154,7 +154,7 @@ function route() {
   opened = article;
   byId("list").hidden = Boolean(article);
   for (const item of document.querySelectorAll("article")) item.hidden = item !== article;
-  for (const back of document.querySelectorAll(".back")) back.hidden = !article;
+  for (const back of document.querySelectorAll("a.back")) back.hidden = !article;
   const heading = article?.querySelector(":scope > :not([hidden]) h2");
   document.title = heading ? `${heading.textContent} · ${text.title}` : text.title;
   if (heading) {
@@ -197,7 +197,7 @@ addEventListener("DOMContentLoaded", () => {
     tabs.append(tab);
   }
   byId("list").addEventListener("click", (event) => { if (event.target.closest(".post")) listTop = scrollY; });
-  for (const back of document.querySelectorAll(".back")) back.onclick = goBack;
+  for (const back of document.querySelectorAll("a.back")) back.onclick = goBack;
   showList();
   route();
 });

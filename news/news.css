@@ -12,9 +12,9 @@ h2:focus{outline:0}
 main{max-width:64rem;margin:auto;
   padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + clamp(16px,4vw,32px)) calc(env(safe-area-inset-bottom) + 56px) calc(env(safe-area-inset-left) + clamp(16px,4vw,32px))}
 
-.home,.back{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;text-shadow:0 1px 3px #051920}
-.back{margin-bottom:12px;padding:0 20px;background:#143d36f2;border:1px solid #f6ce83;border-radius:10px;text-decoration:none;text-shadow:none}
-.back:hover{background:#1f5a4f}
+.home,a.back{display:inline-flex;align-items:center;min-height:48px;padding:0 4px;text-shadow:0 1px 3px #051920}
+a.back{margin-bottom:12px;padding:0 20px;background:#143d36f2;border:1px solid #f6ce83;border-radius:10px;text-decoration:none;text-shadow:none}
+a.back:hover{background:#1f5a4f}
 .brand{display:flex;align-items:center;gap:16px;margin:4px 0 22px;text-shadow:0 1px 6px #051920}
 .brand img{width:76px;height:auto}
 h1,h2,h3,.post strong{line-height:1.35;letter-spacing:-.02em}
