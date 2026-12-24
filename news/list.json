@@ -1,5 +1,16 @@
 [
   {
+    "id": "maintenance-1224",
+    "date": "2026-12-24",
+    "kind": "maintenance",
+    "title": {
+      "ko": "12월 24일 17시 30분 서버 점검 안내",
+      "en": "Server Maintenance on December 24, 17:30 KST"
+    },
+    "anchor": "maintenance-1224",
+    "pinned": true
+  },
+  {
     "id": "notice-google-login-01",
     "date": "2026-12-24",
     "kind": "notice",
