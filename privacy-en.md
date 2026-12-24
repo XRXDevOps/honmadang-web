@@ -22,11 +22,12 @@ Effective: 2026-12-24 · Operator: XRX STUDIO, Inc. · Contact: {{ site.support_
 | Consent record: time of consent, terms version | When you agree on your first visit | Proof of consent |
 | (Only if you link a Google account; linking is coming soon) Google email, name, profile photo URL, Google account ID | When you link | Account linking and recovery, identity checks |
 
-- We do not separately collect device model, OS, device IDs, advertising IDs, location, or contacts. Information your browser sends automatically when it connects (IP address, browser type) is used only to deliver the game files and protect our servers, and is kept in server access logs for 30 days.
+- We do not separately collect device model, device IDs, advertising IDs, precise location, or contacts. Information your browser sends automatically when it connects (IP address, browser type) is used to deliver the game files and protect our servers, and is kept in server access logs for 30 days. Operating system, device type, and country are used only for the visit statistics below.
 - The game is free and has no payment feature, so we collect no payment data.
 - IP addresses are kept only in sign-in session data and server access logs. They are also used briefly in server memory to block abusive traffic.
 - There is no chat. In-match emotes are not stored.
-- We do not show ads, and we do not use separate third-party behavioral analytics tools.
+- We do not show ads.
+- Visit statistics: we use Cloudflare Web Analytics to see whether the game page opens properly and how many visits it gets. It collects the page address (without anything after the question mark), the referring page, browser, operating system and device type, country, and page loading times. We do not link these statistics to game accounts. Cloudflare states that it does not use cookies or browser storage for these statistics and does not identify or track individual visitors. You can block it in your browser, and the game will still work.
 - This data is processed by Supabase (authentication and database) and by match servers we run ourselves. They process: account identifiers and authentication data, nickname and profile choices (including cosmetics), decks and cards, match actions and results, puzzle attempt times, counts, results, and solving steps, in-game currency and reward records, and connection IP addresses and times.
 
 ### Browser storage (cookies and similar)
@@ -44,6 +45,7 @@ Effective: 2026-12-24 · Operator: XRX STUDIO, Inc. · Contact: {{ site.support_
 - Server access and error logs: 30 days, then deleted.
 - Match recovery files: deleted after the result is saved for matches that end normally; kept up to 30 days for investigation, then deleted, for matches whose result could not be saved or that were interrupted.
 - Database backups: made daily and deleted within 30 days. If you delete your account, your data in backups is also gone within 30 days.
+- Visit statistics: kept by Cloudflare, which reduces the data to about 10% after 7 days. We can view statistics for the past six months.
 - Sign-in session data (including IP address): while you stay signed in; deleted when the session expires or you delete your account.
 
 ## 3. Service providers
@@ -53,7 +55,7 @@ We do not sell or share your personal data. We use these providers to run the ga
 | Provider | Task | Location |
 |---|---|---|
 | Supabase Inc. | Authentication and database | Seoul, Korea |
-| Cloudflare, Inc. | Delivering the game files, relaying traffic between the game and the match servers (Cloudflare Tunnel), handling encrypted connections, processing connection IP addresses | US company; Cloudflare's global network |
+| Cloudflare, Inc. | Delivering the game files, relaying traffic between the game and the match servers (Cloudflare Tunnel), handling encrypted connections, processing connection IP addresses, visit statistics (Cloudflare Web Analytics) | US company; Cloudflare's global network |
 | GitHub, Inc. | Delivering the start page, legal pages and news pages (web hosting, GitHub Pages), processing connection IP addresses | United States |
 
 These providers are foreign companies. Our database is in Seoul, Korea, and data may be accessed from abroad for their operations and security.
