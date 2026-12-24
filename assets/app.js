@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261224e";
-import { coversConsent, createService } from "./service.js?v=20261224e";
-import { connectGame } from "./bridge.js?v=20261224e";
-import { createScreen } from "./screen.js?v=20261224e";
-import { applyText, chosenLanguage, documentAddress, loadText, saveLanguage, showPage, text } from "./language.js?v=20261224e";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261225a";
+import { coversConsent, createService } from "./service.js?v=20261225a";
+import { connectGame } from "./bridge.js?v=20261225a";
+import { createScreen } from "./screen.js?v=20261225a";
+import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261225a";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -19,6 +19,8 @@ const screenMode = createScreen({ onChange: render });
 const again = $("again") ?? document.createElement("button"), blank = $("blank") ?? document.createElement("p");
 let back = false;
 let run = 0, timer = 0, disconnect = null, frame = null, deleting = false, leaving = 0;
+// 첫 화면이 열릴 때 한 번 읽은 서버 상태와 내 계정. account: { user, status: "loading" | "ready" | "error", info }
+let api = null, closed = false, account = null, accountRun = 0;
 
 // 문구 파일을 하나도 받지 못했을 때만 보인다.
 const RELOAD = "페이지를 새로 고쳐 주세요. / Please reload this page.";
@@ -26,20 +28,19 @@ const known = (key) => text(language, "status." + key) ?? text(language, "google
 const phrase = (key, fallback = RELOAD) => known(key) ?? fallback;
 function render() {
   const saved = guest?.current(), agreed = hasConsent(saved);
-  for (const button of document.querySelectorAll("[data-language]"))
-    button.setAttribute("aria-pressed", String(button.dataset.language === language));
-  $("consent").hidden = agreed;
-  $("delete").hidden = !saved;
+  $("language").value = language;
+  $("consent").hidden = agreed || closed;
+  $("closed").hidden = !closed;
   $("delete").disabled = $("logout").disabled = deleting || !!leaving;
   const kind = !saved ? "none" : saved.google ? "google" : "guest", ready = agreed || agree.checked && age.checked;
   for (const part of document.querySelectorAll("[data-account]")) part.hidden = !part.dataset.account.split(" ").includes(kind);
-  $("google").hidden = !googleOn() || kind === "google";
-  $("google").lastElementChild.textContent = phrase(kind === "guest" ? "linkGoogle" : "signGoogle", "Google");
-  $("other").hidden = !googleOn() || kind !== "guest";
-  $("other").textContent = phrase("otherGoogle", "Google");
-  $("google").disabled = $("other").disabled = deleting || !!leaving || !ready;
-  $("start").textContent = phrase(messageKey === "unrecorded" ? "retry" : agreed ? "resume" : "start", "시작 / Start");
-  $("start").disabled = !config || deleting || !!leaving || !ready;
+  showAccount(kind, closed ? "closed" : "open");
+  $("google").hidden = !googleOn() || kind !== "none" || closed;
+  $("link").hidden = $("other").hidden = !googleOn() || kind !== "guest";
+  $("google").disabled = $("link").disabled = $("other").disabled = deleting || !!leaving || !ready;
+  $("start").lastElementChild.textContent = closed ? text(language, "home.start.maint") ?? phrase("maintenance")
+    : messageKey === "unrecorded" ? phrase("retry") : saved ? phrase("resume", "시작 / Start") : text(language, "home.start.guest") ?? "시작 / Start";
+  $("start").disabled = !config || closed || deleting || !!leaving || !ready;
   $("message").hidden = !messageKey;
   $("message").textContent = messageKey ? phrase(messageKey).replace("{email}", config?.support_email ?? "") : "";
   notice.hidden = !noticeKey;
@@ -51,6 +52,85 @@ function render() {
   $("full").hidden = play.hidden || !screenMode.offered();
   again.hidden = blank.hidden = !back || !$("cover").hidden || !!noticeKey;
 }
+/**
+ * 「내 계정」. data-when의 낱말이 모두 맞는 칸만 보인다.
+ * loading, ready, error는 계정 값을 받은 정도, settled는 다 받았거나 받을 수 없는 때, unknown은 값 없이 종류만 아는 때이다.
+ */
+function showAccount(kind, server) {
+  const status = kind === "none" ? null : account?.status ?? "unknown", info = account?.info;
+  const now = new Set([kind, server, status, kind !== "none" && "saved", (status === "ready" || status === "unknown") && "settled"]);
+  for (const part of document.querySelectorAll("[data-when]")) part.hidden = !part.dataset.when.split(" ").every((word) => now.has(word));
+  if (status !== "ready") return;
+  const say = (key, values) => Object.entries(values).reduce((line, [name, value]) => line.replace(`{${name}}`, value), text(language, "home.account." + key) ?? "").trim();
+  const number = (value) => value.toLocaleString(language);
+  const cell = (id, shown) => { $(id).textContent = shown ?? ""; $(id).parentElement.hidden = shown === null; return shown !== null; };
+  $("nickname").textContent = info.nickname;
+  $("number").textContent = info.number ? "#" + info.number : "";
+  const portrait = PORTRAITS + (/^[a-z]+_[a-z0-9]+$/.test(info.portrait) ? info.portrait : DEFAULT_PORTRAIT) + ".webp";
+  if ($("portrait").getAttribute("src") !== portrait) $("portrait").src = portrait;
+  const named = (key) => key ? text(language, "home." + key) ?? "" : "";
+  const rank = kind === "guest" ? say("rankLocked", {}) : info.matchesLeft ? say("rankLeft", { n: number(info.matchesLeft) })
+    : info.rank ? say("rank", { tier: named(info.rank.tier), step: named(info.rank.step) }) : "";
+  $("rank").textContent = rank;
+  $("rank").hidden = !rank;
+  const cells = [cell("coins", info.coins === null ? null : number(info.coins)),
+    cell("cards-owned", info.cards === null ? null : say("cardsValue", { n: number(info.cards) })),
+    cell("record", info.wins === null || info.losses === null ? null : say("recordValue", { w: number(info.wins), l: number(info.losses) }))];
+  $("stats").hidden = !cells.some(Boolean);
+}
+const PORTRAITS = new URL("profile/", import.meta.url).href, DEFAULT_PORTRAIT = "hearth_octa";
+
+const note = (found) => { api = found.api; closed = found.wait === "maintenance"; };
+/** 저장된 계정이 있을 때만 서버에 묻는다. 시작 단추는 이 답을 기다리지 않는다. */
+async function loadAccount(again = false) {
+  const mine = ++accountRun, saved = guest?.current(), stale = () => mine !== accountRun;
+  if (!saved || closed || config.account_info !== "on") { account = null; return render(); }
+  if (account?.status !== "ready" || account.user !== saved.user) account = { user: saved.user, status: "loading" };
+  render();
+  let info = null, lost = null;
+  try {
+    if (again) note(await service.addresses());
+    if (stale()) return;
+    if (closed) return loadAccount();
+    const session = api && await guest.token(false, saved.user);
+    if (stale()) return;
+    info = session && await service.account(api, session.access);
+  } catch (error) { if (FINAL.has(error.kind)) lost = error.kind; }
+  if (stale()) return;
+  account = { user: saved.user, status: info ? "ready" : "error", info };
+  if (!lost) return render();
+  if (!guest.current()) account = null;
+  say(lost);
+}
+
+/** 고정 글 하나와 최근 글 셋. 제목이 없는 언어는 영어로 보인다. */
+function showNews() {
+  const box = $("news"), slot = box.querySelector(".pinned"), list = box.querySelector("ul");
+  if (!slot) return;
+  let posts = [];
+  try { posts = JSON.parse(box.dataset.list); } catch { /* 아래에서 빈 목록으로 다룬다 */ }
+  const pinned = posts.find((post) => post.pinned), recent = posts.filter((post) => post !== pinned).slice(0, 3);
+  const part = (tag, name, words) => { const node = document.createElement(tag); node.className = name; node.textContent = words; return node; };
+  const link = (post) => {
+    const line = part("a", post === pinned ? "pin" : "", ""), kind = text(language, "home.news.kind." + post.kind) ?? "";
+    line.href = root + "news/#" + post.anchor;
+    const chip = part("span", "chip", post === pinned ? `${text(language, "home.news.pinned") ?? ""} ${kind}`.trim() : kind);
+    chip.dataset.kind = post.kind;
+    const title = part("span", "tt", post.title[language] ?? post.title.en ?? post.title.ko);
+    if (!post.title[language]) title.lang = post.title.en ? "en" : "ko";
+    const date = part("time", "", post.date.slice(5).replace("-", "."));
+    date.dateTime = post.date;
+    line.append(chip, title, date);
+    return line;
+  };
+  slot.replaceChildren(...pinned ? [link(pinned)] : []);
+  slot.hidden = !pinned;
+  list.replaceChildren(...recent.map((post) => { const row = document.createElement("li"); row.append(link(post)); return row; }));
+  list.hidden = !recent.length;
+  box.classList.toggle("unpinned", !pinned);
+  box.querySelector(".none").hidden = posts.length > 0;
+}
+
 const googleOn = () => config?.google_login === "on";
 const hasConsent = (session) => !!session && coversConsent(session.consent?.version, config);
 const say = (key) => { messageKey = key; render(); };
@@ -71,10 +151,14 @@ function showHome(key = null) {
   play.hidden = true;
   home.hidden = false;
   document.body.classList.remove("playing");
+  color("#101117");
   screenMode.exit();
   noticeKey = null;
   say(key);
+  loadAccount();   // 게임에서 바뀐 엽전과 전적을 다시 읽는다
 }
+/** 휴대폰 브라우저의 위아래 띠 색 */
+const color = (value) => { document.querySelector("meta[name=theme-color]").content = value; };
 /** 게임 화면을 닫고 첫 화면으로. 뒤로 가기로 같은 게임 화면이 다시 열리지 않게 기록도 바꾼다. */
 function leave(key) {
   history.replaceState(null, "");
@@ -87,13 +171,16 @@ async function enter() {
   home.hidden = true;
   play.hidden = false;
   document.body.classList.add("playing");
+  color("#143d36");
+  accountRun++;   // 첫 화면의 계정 읽기는 그만둔다
   messageKey = null;
   if (!WAITING.has(noticeKey)) tell("loading");
   const wait = (key) => { tell(key); timer = setTimeout(enter, RETRY_MS); };
 
-  const { game, api, wait: closed } = await service.addresses();
+  const found = await service.addresses(), { game } = found;
   if (stale()) return;
-  if (closed) return wait(closed);
+  note(found);
+  if (found.wait) return wait(found.wait);
   let session;
   try { session = await guest.start(consent ?? guest.current()?.consent); }
   catch (error) { if (!stale()) leave(reason(error)); return; }
@@ -139,7 +226,7 @@ function ask({ title, body, yes, no = "cancel", checks = [], danger = false }) {
   $("ask-checks").replaceChildren(...checks);
   $("ask-yes").textContent = phrase(yes);
   $("ask-no").textContent = phrase(no);
-  $("ask-yes").className = danger ? "danger" : "primary";
+  $("ask-yes").className = danger ? "btn n red" : "btn n";
   const boxes = [...$("ask-checks").querySelectorAll("input")];
   const update = () => { $("ask-yes").disabled = boxes.some((box) => !box.checked); };
   for (const box of boxes) box.onchange = update;
@@ -241,7 +328,8 @@ async function logout() {
   say("loggedOut");
 }
 function forget() {
-  consent = null;
+  accountRun++;
+  consent = account = null;
   agree.checked = age.checked = false;
 }
 
@@ -252,7 +340,7 @@ async function deleteAccount(owner) {
   let result = "notDeleted";
   try {
     const { access } = await guest.token(false, owner);
-    const { api } = await service.addresses();
+    note(await service.addresses());
     const done = api && await service.deleteAccount(api, access);
     if (done === true) {
       guest.clear();
@@ -282,10 +370,8 @@ async function showLanguage(value) {
   await loadText(value);
   if (language !== value) return;
   applyText(value);
-  document.title = text(value, "page.title") ?? document.title;
-  const description = document.querySelector("meta[name=description]");
-  description.content = text(value, "page.description") ?? description.content;
   arrangeConsent();
+  showNews();
   render();
 }
 /** 동의 문장은 언어마다 어순이 달라서 약관과 방침 링크를 문장 속 {terms}, {privacy} 자리에 넣는다. */
@@ -303,8 +389,12 @@ async function boot() {
     localStorage.setItem("honmadang.check", "1");
     localStorage.removeItem("honmadang.check");
   } catch { blocked = true; }
-  for (const button of document.querySelectorAll("[data-language]"))
-    button.onclick = () => { saveLanguage(button.dataset.language); showLanguage(button.dataset.language); };
+  $("language").onchange = (event) => { saveLanguage(event.target.value); showLanguage(event.target.value); };
+  const picks = document.querySelectorAll("[data-pick]");
+  for (const pick of picks) pick.onclick = () => {
+    for (const other of picks) other.setAttribute("aria-pressed", String(other === pick));
+    for (const panel of document.querySelectorAll("[data-panel]")) panel.hidden = panel.dataset.panel !== pick.dataset.pick;
+  };
   for (const button of document.querySelectorAll("[data-close]"))
     button.onclick = () => button.closest("dialog").close();
   agree.onchange = age.onchange = render;
@@ -319,6 +409,7 @@ async function boot() {
     service = createService(loaded);
     config = loaded;
   } catch { return say("limited"); }
+  finally { document.documentElement.classList.remove("back"); }
 
   $("entry").onsubmit = (event) => {
     event.preventDefault();
@@ -328,7 +419,7 @@ async function boot() {
     screenMode.enter();
     enter();
   };
-  $("google").onclick = () => pressGoogle(false);
+  $("google").onclick = $("link").onclick = () => pressGoogle(false);
   $("other").onclick = () => pressGoogle(true);
   $("logout").onclick = logout;
   $("delete").onclick = () => {
@@ -337,6 +428,7 @@ async function boot() {
     render();
     $("confirm").showModal();
   };
+  $("reload").onclick = () => loadAccount(true);
   $("retry").onclick = enter;
   $("continue").onclick = $("full").onclick = async () => {
     await screenMode.enter();
@@ -350,11 +442,16 @@ async function boot() {
     render();
     refit();
   });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && closed && play.hidden) openHome(); });
   document.addEventListener("fullscreenchange", refit);
   window.addEventListener("resize", refit);
   $("leave").onclick = () => leave(null);
-  window.addEventListener("popstate", () => history.state?.play && hasConsent(guest.current()) ? enter() : showHome());
-  window.addEventListener("storage", render);   // 다른 탭에서 바뀐 계정을 보인다
+  window.addEventListener("popstate", () => {
+    if (history.state?.play && hasConsent(guest.current())) enter();
+    else if (!play.hidden) showHome();   // 첫 화면 안의 자리 이동(#cards)은 그대로 둔다
+  });
+  // 다른 탭에서 바뀐 계정을 보인다. 토큰만 새로 받은 것이면 서버에 다시 묻지 않는다.
+  window.addEventListener("storage", () => (guest.current()?.user ?? null) === (account?.user ?? null) || !play.hidden ? render() : loadAccount());
   window.addEventListener("pageshow", (event) => { if (event.persisted && leaving) location.reload(); });
   window.visualViewport?.addEventListener("resize", fit);
   window.visualViewport?.addEventListener("scroll", fit);
@@ -363,5 +460,16 @@ async function boot() {
   if (googleOn() || returned) await comeBack();
   // 게임 중에 새로 고치면 바로 게임으로 돌아간다.
   if (history.state?.play && play.hidden && !leaving) hasConsent(guest.current()) ? enter() : leave(null);
+  if (play.hidden && !leaving) openHome();
+}
+/** 점검이면 시작을 누르기 전에 알린다. 읽지 못하면 시작을 누른 뒤에 알린다. */
+async function openHome() {
+  const mine = run, saved = guest.current();
+  if (saved && config.account_info === "on") account = { user: saved.user, status: "loading" };
+  render();
+  const found = await service.addresses();
+  if (mine !== run) return;
+  note(found);
+  loadAccount();
 }
 boot();

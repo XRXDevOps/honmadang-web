@@ -21,7 +21,7 @@ layout: null
 언어 추가: news.js의 TEXT에 사전을 더하고, list.json title과 article에 같은 언어를 넣는다.
 {% endcomment %}
 {% capture list %}{% include_relative list.json %}{% endcapture %}<!doctype html>
-<html lang="ko">
+<html lang="ko" data-languages="{{ site.languages }}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
@@ -30,7 +30,8 @@ layout: null
 <title>혼마당 · 새 소식</title>
 <meta name="description" content="한국 설화 카드 게임 혼마당의 공지, 패치 노트, 점검 안내">
 <link rel="canonical" href="https://honmadang.com/news/">
-<script src="news.js?v=20261224e"></script>
+<script src="../assets/pick.js?v=20261225a"></script>
+<script src="news.js?v=20261225a"></script>
 <link rel="icon" href="../assets/icon-192.png">
 <link rel="stylesheet" href="news.css?v=20261224e">
 </head>

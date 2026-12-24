@@ -87,17 +87,8 @@ const TEXT = {
   },
 };
 
-// 언어를 고르는 규칙은 assets/language.js와 같다. 캐시에 남은 예전 HTML에서도 돌게 모듈로 불러오지 않는다.
-function normalizeLanguage(value) {
-  const parts = String(value || "").trim().toLowerCase().replace(/_/g, "-").split("-");
-  if (["ko", "en", "ja"].includes(parts[0])) return parts[0];
-  if (parts[0] !== "zh") return null;
-  if (parts.indexOf("hans") > 0) return "zh-Hans";
-  return parts.some((part) => ["hant", "tw", "hk", "mo"].includes(part)) ? "zh-Hant" : "zh-Hans";
-}
-let requested = null;
-try { requested = localStorage.getItem("honmadang.lang"); } catch { /* storage blocked: use the browser language */ }
-const language = normalizeLanguage(requested) ?? normalizeLanguage(navigator.language) ?? "en";
+// 언어는 첫 화면과 같은 assets/pick.js가 정한다. 캐시에 남은 예전 HTML에는 그 파일이 없다.
+const language = globalThis.honmadangLanguage?.choose() ?? (/^ko/i.test(navigator.language) ? "ko" : "en");
 const text = TEXT[language];
 document.documentElement.lang = language;
 document.documentElement.classList.add("js");
