@@ -14,89 +14,78 @@ layout: null
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261224d">
-<script type="module" src="assets/app.js?v=20261224d"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261224e">
+<script type="module" src="assets/app.js?v=20261224e"></script>
 </head>
 <body>
 <div id="home">
   <a class="banner" href="news/#notice-google-login-01">
-    <span lang="ko">2026-12-31부터 구글 로그인이 열리고, 개인정보처리방침과 이용약관이 바뀝니다. <u>자세히 보기</u></span>
-    <span lang="en">Google sign-in opens on 2026-12-31, and our Privacy Policy and Terms of Service will change. <u>Read more</u></span>
+    <span data-text="page.banner">2026-12-31부터 구글 로그인이 열리고, 개인정보처리방침과 이용약관이 바뀝니다.</span> <u data-text="page.bannerMore">자세히 보기</u>
   </a>
   <header>
-    <div class="languages" role="group" aria-label="언어 / Language">
+    <div class="languages" role="group" aria-label="언어 / Language" data-label="page.languages">
       <button type="button" data-language="ko" lang="ko">한국어</button>
       <button type="button" data-language="en" lang="en">English</button>
+      <button type="button" data-language="ja" lang="ja">日本語</button>
+      <button type="button" data-language="zh-Hans" lang="zh-Hans">简体中文</button>
+      <button type="button" data-language="zh-Hant" lang="zh-Hant">繁體中文</button>
     </div>
   </header>
   <main>
     <div class="brand">
       <img src="assets/seal.webp" width="320" height="320" alt="">
-      <h1><span lang="ko">혼마당</span><span lang="en">Honmadang</span></h1>
-      <strong class="badge"><span lang="ko">오픈 베타</span><span lang="en">Open Beta</span></strong>
-      <p lang="ko">도깨비, 여우, 저승사자가 카드가 되어 겨룹니다. 웹에서 바로, 무료로.</p>
-      <p lang="en">Dokkaebi, foxes and underworld messengers clash as cards. Free, right in your browser.</p>
+      <h1 data-text="page.name">혼마당</h1>
+      <strong class="badge" data-text="page.beta">오픈 베타</strong>
+      <p data-text="page.intro">도깨비, 여우, 저승사자가 카드가 되어 겨룹니다. 웹에서 바로, 무료로.</p>
     </div>
     <form id="entry" class="panel">
       <p id="message" role="status" hidden></p>
       <fieldset id="consent">
-        <p class="reset"><span lang="ko">오픈 베타 기간의 기록은 정식 공개 때 초기화될 수 있습니다.</span><span lang="en">Records from the Open Beta may be reset at the official launch.</span></p>
+        <p class="reset" data-text="page.reset">오픈 베타 기간의 기록은 정식 공개 때 초기화될 수 있습니다.</p>
         <label><input type="checkbox" id="agree">
-          <span lang="ko"><a href="terms" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다</span>
-          <span lang="en">I agree to the <a href="terms-en" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy-en" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+          <span id="agree-text"><a href="terms" data-document="terms" data-text="page.agreeTerms" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy" data-document="privacy" data-text="page.agreePrivacy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다</span></label>
         <label><input type="checkbox" id="age">
-          <span lang="ko">만 14세 이상입니다</span><span lang="en">I am 14 or older</span></label>
+          <span data-text="page.age">만 14세 이상입니다</span></label>
       </fieldset>
-      <button id="start" class="primary" disabled><span lang="ko">시작</span><span lang="en">Start</span></button>
+      <button id="start" class="primary" disabled data-text="status.start">시작</button>
       <button type="button" id="google" hidden>
         <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
         <span></span></button>
       <button type="button" id="other" class="quiet" hidden></button>
-      <p class="note" data-account="none guest" lang="ko">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p>
-      <p class="note" data-account="none guest" lang="en">You start as a guest. Your progress is tied to this browser and may be lost if you clear its data.</p>
-      <p class="note" data-account="google" lang="ko" hidden>구글 계정으로 로그인했습니다. 다른 기기에서도 같은 구글 계정으로 이어 할 수 있습니다.</p>
-      <p class="note" data-account="google" lang="en" hidden>You are signed in with Google. Use the same Google account to continue on another device.</p>
-      <button type="button" id="logout" class="quiet" data-account="google" hidden><span lang="ko">로그아웃</span><span lang="en">Log out</span></button>
-      <button type="button" id="delete" class="quiet" hidden><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
+      <p class="note" data-account="none guest" data-text="page.guest">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p>
+      <p class="note" data-account="google" data-text="google.signedInNote" hidden>구글 계정으로 로그인했습니다. 다른 기기에서도 같은 구글 계정으로 이어 할 수 있습니다.</p>
+      <button type="button" id="logout" class="quiet" data-account="google" data-text="google.logout" hidden>로그아웃</button>
+      <button type="button" id="delete" class="quiet" hidden data-text="page.delete">계정 삭제</button>
       <noscript>자바스크립트를 켜야 시작할 수 있습니다. / Please enable JavaScript to play.</noscript>
     </form>
   </main>
   <footer>
-    <nav lang="ko" aria-label="안내"><a href="news/">소식</a><a href="terms">이용약관</a><a href="privacy">개인정보처리방침</a><a href="odds">뽑기 확률</a><a href="delete-account">계정 삭제 안내</a></nav>
-    <nav lang="en" aria-label="Information"><a href="news/">News</a><a href="terms-en">Terms</a><a href="privacy-en">Privacy</a><a href="odds-en">Draw odds</a><a href="delete-account-en">Account deletion</a></nav>
+    <nav aria-label="안내" data-label="page.menu"><a href="news/" data-text="page.news">소식</a><a href="terms" data-document="terms" data-text="page.terms">이용약관</a><a href="privacy" data-document="privacy" data-text="page.privacy">개인정보처리방침</a><a href="odds" data-document="odds" data-text="page.odds">뽑기 확률</a><a href="delete-account" data-document="delete-account" data-text="page.deleteGuide">계정 삭제 안내</a></nav>
     <p>XRX STUDIO, Inc. · <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></p>
   </footer>
 </div>
 <div id="play" hidden>
-  <p id="blank" hidden><span lang="ko">게임이 보이지 않으면 오른쪽 위의 「다시 연결」 버튼을 눌러 주세요.</span><span lang="en">If the game doesn’t appear, tap “Reload” at the top right.</span></p>
-  <div id="cover" hidden><button type="button" id="continue"><span lang="ko">눌러서 계속</span><span lang="en">Tap to continue</span></button></div>
-  <button type="button" id="full" hidden><span lang="ko">전체 화면</span><span lang="en">Full screen</span></button>
-  <button type="button" id="again" hidden><span lang="ko">다시 연결</span><span lang="en">Reload</span></button>
+  <p id="blank" hidden data-text="page.blank">게임이 보이지 않으면 오른쪽 위의 「다시 연결」 버튼을 눌러 주세요.</p>
+  <div id="cover" hidden><button type="button" id="continue" data-text="page.continue">눌러서 계속</button></div>
+  <button type="button" id="full" hidden data-text="page.full">전체 화면</button>
+  <button type="button" id="again" hidden data-text="page.reload">다시 연결</button>
   <div id="notice" class="panel" role="status">
     <p></p>
     <div class="actions">
-      <button type="button" id="retry" class="primary" hidden><span lang="ko">다시 연결</span><span lang="en">Reconnect</span></button>
-      <button type="button" id="leave" class="quiet"><span lang="ko">첫 화면</span><span lang="en">Home</span></button>
+      <button type="button" id="retry" class="primary" hidden data-text="page.reconnect">다시 연결</button>
+      <button type="button" id="leave" class="quiet" data-text="page.home">첫 화면</button>
     </div>
   </div>
 </div>
 <dialog id="confirm" class="panel" aria-labelledby="confirm-title">
-  <h2 id="confirm-title"><span lang="ko">계정을 지울까요?</span><span lang="en">Delete your account?</span></h2>
-  <div lang="ko">
-    <p data-account="none guest">이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
-    <p data-account="google" hidden>구글로 로그인한 혼마당 계정에서 아래 정보가 바로 지워집니다. 구글 계정 자체는 지워지지 않습니다.</p>
-    <ul><li>로그인 정보와 프로필</li><li data-account="google" hidden>구글 연결 정보(이메일, 이름, 사진 주소)</li><li>카드, 덱, 재화</li><li>전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
-    <p><strong>지운 계정은 되살릴 수 없습니다.</strong> 대전 중에는 지울 수 없습니다.</p>
-  </div>
-  <div lang="en">
-    <p data-account="none guest">These will be deleted right away from the guest account in this browser:</p>
-    <p data-account="google" hidden>These will be deleted right away from the Honmadang account you signed in to with Google. Your Google account itself is not deleted.</p>
-    <ul><li>Sign-in data and profile</li><li data-account="google" hidden>Linked Google details (email, name, photo address)</li><li>Cards, decks and currency</li><li>Match, rank, reward, draw and puzzle records</li></ul>
-    <p><strong>Deleted accounts cannot be restored.</strong> You cannot delete your account during a match.</p>
-  </div>
+  <h2 id="confirm-title" data-text="page.deleteTitle">계정을 지울까요?</h2>
+  <p data-account="none guest" data-text="page.deleteBody">이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
+  <p data-account="google" data-text="google.deleteBody" hidden>구글로 로그인한 혼마당 계정에서 아래 정보가 바로 지워집니다. 구글 계정 자체는 지워지지 않습니다.</p>
+  <ul><li data-text="page.deleteProfile">로그인 정보와 프로필</li><li data-account="google" data-text="google.deleteLink" hidden>구글 연결 정보(이메일, 이름, 사진 주소)</li><li data-text="page.deleteCards">카드, 덱, 재화</li><li data-text="page.deleteRecords">전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
+  <p><strong data-text="page.deleteFinal">지운 계정은 되살릴 수 없습니다.</strong> <span data-text="page.deleteMatch">대전 중에는 지울 수 없습니다.</span></p>
   <div class="actions">
-    <button type="button" id="erase" class="danger"><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
-    <button type="button" class="quiet" data-close><span lang="ko">취소</span><span lang="en">Cancel</span></button>
+    <button type="button" id="erase" class="danger" data-text="page.delete">계정 삭제</button>
+    <button type="button" class="quiet" data-close data-text="page.cancel">취소</button>
   </div>
 </dialog>
 <dialog id="ask" class="panel" aria-labelledby="ask-title">
@@ -107,7 +96,7 @@ layout: null
 </dialog>
 <dialog id="document" class="panel">
   <p><a target="_blank" rel="noopener"></a></p>
-  <div class="actions"><button type="button" class="quiet" data-close><span lang="ko">닫기</span><span lang="en">Close</span></button></div>
+  <div class="actions"><button type="button" class="quiet" data-close data-text="page.close">닫기</button></div>
 </dialog>
 </body>
 </html>

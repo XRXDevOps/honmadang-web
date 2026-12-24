@@ -8,13 +8,13 @@ layout: null
      "id": "notice-example-01",
      "date": "YYYY-MM-DD",
      "kind": "notice",
-     "title": { "ko": "...", "en": "..." },
+     "title": { "ko": "...", "en": "...", "ja": "...", "zh-Hans": "...", "zh-Hant": "..." },
      "anchor": "notice-example-01",
      "pinned": true
    }
    kind: notice(공지), patch(패치 노트), maintenance(점검)
    pinned: 맨 위에 크게 고정할 글에만 true. 고정에서 내릴 때는 이 줄을 지운다.
-2. 아래 article 목록에 id가 anchor와 같은 article을 넣고, 언어마다 div lang을 둔다.
+2. 아래 article 목록에 id가 anchor와 같은 article을 넣고, 언어마다 div lang을 둔다. 번역이 없는 언어는 영어 글과 제목을 보인다.
    목록 요약으로 쓸 문장은 span class="summary"로 감싼다. 없으면 첫 문단을 쓴다.
    크게 보일 링크에는 class="action"을 붙인다.
 3. 구글 로그인이 실제로 열리면 id="google" 문단과 news.js 사전의 google 문구를 지운다.
@@ -28,9 +28,9 @@ layout: null
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#143d36">
 <title>혼마당 · 새 소식</title>
-<script src="news.js"></script>
+<script src="news.js?v=20261224e"></script>
 <link rel="icon" href="../assets/icon-192.png">
-<link rel="stylesheet" href="news.css">
+<link rel="stylesheet" href="news.css?v=20261224e">
 </head>
 <body>
 <main data-list="{{ list | escape }}">
@@ -196,6 +196,60 @@ layout: null
 <h3>Found a Problem?</h3>
 <p>Let us know at {{ site.support_email }}. Tell us which screen you were on and what you did, so we can fix it sooner.</p>
 <p>Enjoy your matches in Honmadang.</p>
+</div>
+<div lang="ja">
+<h2>[お知らせ] Honmadangオープンベータ開始</h2>
+<time datetime="2026-12-24">2026-12-24</time>
+<h3>Honmadangのオープンベータを開始します</h3>
+<p>プレイヤーの皆さん、こんにちは。<span class="summary">HonmadangのオープンベータをWebで開始します。PCとスマートフォンのブラウザですぐに、無料で遊べます。</span>オープンベータの間、カードやルール、画面は、より良くするために変わり続けることがあります。オープンベータ期間の記録は、正式公開時にリセットされることがあります。リセットする場合は事前にお知らせします。</p>
+<h3>どんなゲーム？</h3>
+<p>トッケビ、狐、冥府の使者など、韓国の昔話に出てくる存在がカードになって競い合うカードゲームです。カードを出し、ユニットで攻撃して、相手の体力15を先に0にすると勝ちです。</p>
+<h3>今できること</h3>
+<ul>
+<li><strong>対戦</strong>: ほかのプレイヤーとクイック対戦をしたり、ルームコードでフレンドと競ったり、AIと練習したりできます。ランク対戦とGoogleアカウント連携は準備中です。始まったらお知らせします。</li>
+<li><strong>パズル</strong>: 決められた盤面で、与えられた目標を達成しましょう。</li>
+<li><strong>デッキ作り</strong>: 20～40枚で自分だけのデッキを組めます。最初に基本デッキを6個お渡しします。</li>
+<li><strong>カード集め</strong>: 対戦や課題の報酬で新しいカードを集めます。</li>
+</ul>
+<h3>問題を見つけたら</h3>
+<p>おかしな点や不便な点は {{ site.support_email }} までお知らせください。どの画面で何をしたかを書いていただけると、より早く直せます。</p>
+<p>Honmadangで楽しい対戦を。</p>
+</div>
+<div lang="zh-Hans">
+<h2>[公告] Honmadang 公开测试开始</h2>
+<time datetime="2026-12-24">2026-12-24</time>
+<h3>Honmadang 公开测试现已开始</h3>
+<p>各位玩家，大家好。<span class="summary">Honmadang 现已在网页上开始公开测试。使用电脑或手机浏览器即可直接免费游玩。</span>公开测试期间，卡牌、规则和画面会不断改进，可能随时调整。公开测试期间的记录可能会在正式上线时重置，如需重置，我们会提前通知。</p>
+<h3>这是一款什么样的游戏？</h3>
+<p>鬼怪、狐狸、冥府使者等韩国民间故事中的角色化身卡牌，展开较量的卡牌游戏。打出卡牌，用单位进攻，率先将对手的15点生命降至0即可获胜。</p>
+<h3>现在可以玩什么？</h3>
+<ul>
+<li><strong>对战</strong>：可以与其他玩家进行快速对战，用房间代码与好友较量，或与AI练习。排位对战和Google账号绑定正在准备中，开放时会发布公告。</li>
+<li><strong>谜题</strong>：在设定好的牌局中达成指定目标。</li>
+<li><strong>组建卡组</strong>：用20~40张卡牌组建自己的卡组。开始时会赠送六副初始卡组。</li>
+<li><strong>收集卡牌</strong>：用对战和任务获得的奖励收集新卡牌。</li>
+</ul>
+<h3>发现问题了吗？</h3>
+<p>如遇到异常或不便之处，请发送邮件至 {{ site.support_email }} 告诉我们。写明在哪个画面做了什么操作，有助于我们更快修复。</p>
+<p>祝你在 Honmadang 玩得开心。</p>
+</div>
+<div lang="zh-Hant">
+<h2>[公告] Honmadang 公開測試開始</h2>
+<time datetime="2026-12-24">2026-12-24</time>
+<h3>Honmadang 公開測試現已開始</h3>
+<p>各位玩家，大家好。<span class="summary">Honmadang 現已在網頁上開始公開測試。使用電腦或手機瀏覽器即可直接免費遊玩。</span>公開測試期間，卡牌、規則和畫面會不斷改進，可能隨時調整。公開測試期間的紀錄可能會在正式上線時重設，如需重設，我們會提前通知。</p>
+<h3>這是一款什麼樣的遊戲？</h3>
+<p>鬼怪、狐狸、冥府使者等韓國民間故事中的角色化身卡牌，展開較量的卡牌遊戲。打出卡牌，用單位進攻，率先將對手的15點生命降至0即可獲勝。</p>
+<h3>現在可以玩什麼？</h3>
+<ul>
+<li><strong>對戰</strong>：可以與其他玩家進行快速對戰，用房間代碼與好友較量，或與AI練習。排名對戰和Google帳號綁定正在準備中，開放時會發布公告。</li>
+<li><strong>謎題</strong>：在設定好的牌局中達成指定目標。</li>
+<li><strong>組建牌組</strong>：用20~40張卡牌組建自己的牌組。開始時會贈送六副初始牌組。</li>
+<li><strong>收集卡牌</strong>：用對戰和任務獲得的獎勵收集新卡牌。</li>
+</ul>
+<h3>發現問題了嗎？</h3>
+<p>如遇到異常或不便之處，請寄送電子郵件至 {{ site.support_email }} 告訴我們。寫明在哪個畫面做了什麼操作，有助於我們更快修復。</p>
+<p>祝你在 Honmadang 玩得開心。</p>
 </div>
 </article>
 <a class="back ui" href="./" data-text="back" hidden></a>

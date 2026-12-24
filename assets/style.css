@@ -1,7 +1,11 @@
 @font-face{font-family:Brand;src:url(brand.woff2) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html[lang=ko] body [lang=en]:not(button),html[lang=en] body [lang=ko]:not(button){display:none}
+/* 문구가 정해지기 전에 다른 언어가 비치지 않게 가린다. 스크립트가 멈춰도 2초 뒤에는 보인다. */
+html:not(.ready) body{animation:hold 2s step-end}
+/* 캐시에 남은 예전 HTML은 한국어와 영어 문장을 함께 담고 있다. */
+html[lang=ko] body [lang=en]:not(button),html:not([lang=ko]) body [lang=ko]:not(button){display:none}
+@keyframes hold{from{visibility:hidden}to{visibility:visible}}
 html{background:#143d36}
 body{margin:0;color:#fff9e1;font:17px/1.6 system-ui,"Malgun Gothic",sans-serif}
 html[lang=ko] body{word-break:keep-all}
@@ -16,13 +20,14 @@ button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
 .banner u{font-weight:700;text-underline-offset:.25em}
 .banner:focus-visible{outline-offset:-3px;outline-color:#a32a20}
 header{display:flex;justify-content:flex-end;padding:10px 16px 0}
+.languages{text-align:right}
 .languages button{background:none;border:0;color:#fff9e1;padding:0 12px;text-shadow:0 1px 3px #051920}
 .languages button[aria-pressed=true]{color:#ffd586;font-weight:700;text-decoration:underline;text-underline-offset:.4em}
 main{flex:1;display:grid;gap:24px;align-content:center;justify-items:center;padding:12px 20px 24px}
 .brand{text-align:center;max-width:25rem;text-shadow:0 1px 6px #051920}
 .brand img{width:92px;height:auto}
 h1{margin:4px 0 6px;font:normal 72px/1.1 Brand,serif}
-h1 [lang=en]{font:600 46px/1.3 Georgia,serif}
+html:not([lang=ko]) h1,h1 [lang=en]{font:600 46px/1.3 Georgia,serif}
 .badge{display:inline-block;margin:0 0 10px;padding:2px 14px;background:#a32a20;color:#fff9e1;border-radius:6px;font-size:16px;text-shadow:none}
 .brand p{margin:0;text-wrap:balance}
 

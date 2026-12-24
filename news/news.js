@@ -34,12 +34,70 @@ const TEXT = {
       maintenance: "No maintenance notices yet. They will appear here when maintenance is scheduled.",
     },
   },
+  ja: {
+    title: "Honmadang · お知らせ",
+    heading: "お知らせ",
+    home: "ホーム",
+    back: "一覧に戻る",
+    tabs: "お知らせの種類",
+    all: "すべて",
+    pinned: "重要",
+    google: "12月31日からGoogleアカウントでログインできます。",
+    kinds: { notice: "お知らせ", patch: "パッチノート", maintenance: "メンテナンス" },
+    empty: {
+      all: "まだお知らせはありません",
+      notice: "お知らせはまだありません。新しいお知らせはここに掲載します。",
+      patch: "パッチノートはまだありません。アップデートがあるとここに掲載します。",
+      maintenance: "メンテナンスのお知らせはまだありません。予定が決まるとここに掲載します。",
+    },
+  },
+  "zh-Hans": {
+    title: "Honmadang · 最新公告",
+    heading: "最新公告",
+    home: "首页",
+    back: "返回列表",
+    tabs: "公告类型",
+    all: "全部",
+    pinned: "重要",
+    google: "12月31日起可以使用Google账号登录。",
+    kinds: { notice: "公告", patch: "更新说明", maintenance: "维护" },
+    empty: {
+      all: "还没有公告",
+      notice: "还没有公告。新公告会显示在这里。",
+      patch: "还没有更新说明。有更新时会显示在这里。",
+      maintenance: "还没有维护通知。安排维护时会显示在这里。",
+    },
+  },
+  "zh-Hant": {
+    title: "Honmadang · 最新公告",
+    heading: "最新公告",
+    home: "首頁",
+    back: "返回列表",
+    tabs: "公告類型",
+    all: "全部",
+    pinned: "重要",
+    google: "12月31日起可以使用Google帳號登入。",
+    kinds: { notice: "公告", patch: "更新說明", maintenance: "維護" },
+    empty: {
+      all: "還沒有公告",
+      notice: "還沒有公告。新公告會顯示在這裡。",
+      patch: "還沒有更新說明。有更新時會顯示在這裡。",
+      maintenance: "還沒有維護通知。安排維護時會顯示在這裡。",
+    },
+  },
 };
 
-let requested = "";
+// 언어를 고르는 규칙은 assets/language.js와 같다. 캐시에 남은 예전 HTML에서도 돌게 모듈로 불러오지 않는다.
+function normalizeLanguage(value) {
+  const parts = String(value || "").trim().toLowerCase().replace(/_/g, "-").split("-");
+  if (["ko", "en", "ja"].includes(parts[0])) return parts[0];
+  if (parts[0] !== "zh") return null;
+  if (parts.indexOf("hans") > 0) return "zh-Hans";
+  return parts.some((part) => ["hant", "tw", "hk", "mo"].includes(part)) ? "zh-Hant" : "zh-Hans";
+}
+let requested = null;
 try { requested = localStorage.getItem("honmadang.lang"); } catch { /* storage blocked: use the browser language */ }
-const language = Object.hasOwn(TEXT, requested ?? "") ? requested
-  : Object.keys(TEXT).find((code) => navigator.language.toLowerCase().split("-")[0] === code) ?? "ko";
+const language = normalizeLanguage(requested) ?? normalizeLanguage(navigator.language) ?? "en";
 const text = TEXT[language];
 document.documentElement.lang = language;
 document.documentElement.classList.add("js");
@@ -64,6 +122,13 @@ function chooseBody(article) {
   return body;
 }
 
+// 제목이 영어로 대신 나오면 글꼴과 읽는 소리도 영어로 고른다.
+function title(post) {
+  const node = element("strong", "", translated(post.title));
+  if (!post.title[language]) node.lang = post.title.en ? "en" : "ko";
+  return node;
+}
+
 function card(post) {
   const link = element("a", "post");
   link.href = "#" + post.anchor;
@@ -75,7 +140,7 @@ function card(post) {
   date.dateTime = post.date;
   meta.append(chip, date);
   const summary = post.body.querySelector(".summary") ?? post.body.querySelector("p");
-  link.append(meta, element("strong", "", translated(post.title)), element("span", "excerpt", summary?.textContent));
+  link.append(meta, title(post), element("span", "excerpt", summary?.textContent));
   return link;
 }
 
