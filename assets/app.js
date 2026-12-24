@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261225a";
-import { coversConsent, createService } from "./service.js?v=20261225a";
-import { connectGame } from "./bridge.js?v=20261225a";
-import { createScreen } from "./screen.js?v=20261225a";
-import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261225a";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261231c";
+import { coversConsent, createService } from "./service.js?v=20261231c";
+import { connectGame } from "./bridge.js?v=20261231c";
+import { createScreen } from "./screen.js?v=20261231c";
+import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261231c";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
