@@ -1,5 +1,15 @@
 [
   {
+    "id": "maintenance-1225",
+    "date": "2026-12-25",
+    "kind": "maintenance",
+    "title": {
+      "ko": "12월 25일 새벽 서버 점검을 마쳤습니다",
+      "en": "December 25 Maintenance Is Complete"
+    },
+    "anchor": "maintenance-1225"
+  },
+  {
     "id": "maintenance-1224-2",
     "date": "2026-12-24",
     "kind": "maintenance",
