@@ -125,10 +125,10 @@ footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .4rem}footer
 footer p{color:var(--t2)}footer p a{display:inline-block;padding:.6rem 0;text-decoration:underline;text-underline-offset:.25em}
 
 dialog{margin:auto;width:min(92vw,30rem);border:0;background:none;color:inherit;padding:0}dialog::backdrop{background:#07080CD9}
-dialog .n{padding:2rem 1.75rem 1.75rem;text-align:center}dialog h2{font-size:2rem;line-height:1.2}dialog p{margin:.75rem 0 0;color:#D9CDB4}
+dialog>.n{padding:2rem 1.75rem 1.75rem;text-align:center}dialog h2{font-size:2rem;line-height:1.2}dialog p{margin:.75rem 0 0;color:#D9CDB4}
 dialog ul{margin:.75rem auto 0;padding-left:1.2em;width:fit-content;list-style:disc;text-align:left;color:#D9CDB4}dialog strong{color:var(--redt);font-weight:400}
 dialog a{color:var(--hi);text-decoration:underline;text-underline-offset:.25em}#ask-body{white-space:pre-line}#ask-checks{margin-top:.75rem;text-align:left}
-dialog .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}dialog .actions .btn{flex:1 1 9rem}dialog[open] .n{animation:up .36s var(--out)}
+dialog .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}dialog .actions .btn{flex:1 1 9rem}dialog[open]>.n{animation:up .36s var(--out)}
 @keyframes up{from{translate:0 2rem;opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
