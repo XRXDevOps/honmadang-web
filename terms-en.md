@@ -10,7 +10,7 @@ other: terms
 
 Effective: 2026-12-31 · Terms version: 2026-12-31 · Operator: XRX STUDIO, Inc.
 
-These terms cover your use of Honmadang ("the game"), a game played in a web browser on PC or mobile and run by XRX STUDIO, Inc., a Delaware corporation ("we"). The game is free. Draw rates are covered by [Draw rates](odds-en). Personal data is covered by the [Privacy Policy](privacy-en). The Korean version governs if the two differ.
+These terms cover your use of Honmadang ("the game"), a game played in a web browser on PC or mobile and run by XRX STUDIO, Inc., a Delaware corporation ("we"). The game is free. Draw rates are covered by [Draw Rates](odds-en). Personal data is covered by the [Privacy Policy](privacy-en). The Korean version governs if the two differ.
 
 ## 1. Consent and age
 
