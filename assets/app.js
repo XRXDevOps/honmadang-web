@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261231h";
-import { coversConsent, createService } from "./service.js?v=20261231h";
-import { connectGame } from "./bridge.js?v=20261231h";
-import { createScreen } from "./screen.js?v=20261231h";
-import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261231h";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261231i";
+import { coversConsent, createService } from "./service.js?v=20261231i";
+import { connectGame } from "./bridge.js?v=20261231i";
+import { createScreen } from "./screen.js?v=20261231i";
+import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261231i";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -205,7 +205,8 @@ async function enter() {
     onSilent: () => wait("moving"),
     onLost: () => tell("dropped"),
     onDocument: openDocument,
-    accountLink: googleOn() && !session.google, onLink: linkFromGame,
+    accountLink: googleOn() ? !session.google : undefined, onLink: linkFromGame,
+    onLanguage: languageFromGame,
     onTokenError(error) { if (FINAL.has(error.kind)) leave(error.kind); }
   });
   frame.src = game + "/";
@@ -367,6 +368,14 @@ function refit() {
   for (const ms of [100, 300, 800]) setTimeout(fit, ms);
 }
 
+/** 게임에서 바꾼 언어를 첫 화면도 쓴다. 게임은 다시 켜지 않는다. */
+function languageFromGame(value) {
+  const next = acceptLanguage?.(value) ?? null;   // 캐시에 남은 예전 pick.js에는 없다
+  if (!next) return null;
+  saveLanguage(next);
+  if (next !== language) showLanguage(next);
+  return next;
+}
 async function showLanguage(value) {
   language = value;
   await loadText(value);
