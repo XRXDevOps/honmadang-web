@@ -5,8 +5,9 @@ const PROTOCOL = "webgame-platform", VERSION = 1, READY_MS = 20_000;
  * 메시지는 이 iframe의 창과 게임 출처에서 온 것만 받고, 보낼 때도 게임 출처를 정확히 지정한다.
  * getToken(force)은 { access, expires }를 준다.
  */
-export function connectGame({ host = window, frame, origin, language, device, getToken, earlyMs,
-  onReady, onSilent, onLost, onDocument, onTokenError, now = () => Date.now() }) {
+export function connectGame({ host = window, frame, origin, language, device, accountLink = false, getToken, earlyMs,
+  onReady, onSilent, onLost, onDocument, onLink, onTokenError, now = () => Date.now() }) {
+  const link = accountLink ? { accountLink: true } : {};   // 켰을 때만 보낸다. 게임은 이 값이 있어야 연동 단추를 보인다
   let started = false, closed = false, renewal = 0, attempt = 0;
   const silent = host.setTimeout(() => onSilent?.(), READY_MS);
   const post = (type, body) => frame.contentWindow?.postMessage(
@@ -35,13 +36,13 @@ export function connectGame({ host = window, frame, origin, language, device, ge
     try {
       const session = await getToken(false);
       if (closed) return;
-      post("init", { credentials: credentials(session), language, device });
+      post("init", { credentials: credentials(session), language, device, ...link });
       plan(session);
     } catch (error) {
       if (closed) return;
       onTokenError?.(error);
       // 언어와 기기를 먼저 주면 게임이 token_request로 토큰을 다시 묻는다.
-      if (!closed) post("init", { language, device });
+      if (!closed) post("init", { language, device, ...link });
     }
   }
   function receive(event) {
@@ -56,6 +57,7 @@ export function connectGame({ host = window, frame, origin, language, device, ge
     } else if (!started) return;
     else if (m.type === "token_request" && typeof m.requestId === "string" && m.requestId.length <= 64) push(m.requestId, true);
     else if (m.type === "error") onLost?.();
+    else if (m.type === "open_account_link") onLink?.();
     else if (m.type === "open_document" && ["terms", "privacy"].includes(m.document)) onDocument?.(m.document);
   }
   host.addEventListener("message", receive);

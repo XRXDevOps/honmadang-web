@@ -14,8 +14,8 @@ layout: null
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" href="assets/brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261224c">
-<script type="module" src="assets/app.js?v=20261224c"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261224d">
+<script type="module" src="assets/app.js?v=20261224d"></script>
 </head>
 <body>
 <div id="home">
@@ -48,8 +48,15 @@ layout: null
           <span lang="ko">만 14세 이상입니다</span><span lang="en">I am 14 or older</span></label>
       </fieldset>
       <button id="start" class="primary" disabled><span lang="ko">시작</span><span lang="en">Start</span></button>
-      <p class="note" lang="ko">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p>
-      <p class="note" lang="en">You start as a guest. Your progress is tied to this browser and may be lost if you clear its data.</p>
+      <button type="button" id="google" hidden>
+        <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        <span></span></button>
+      <button type="button" id="other" class="quiet" hidden></button>
+      <p class="note" data-account="none guest" lang="ko">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p>
+      <p class="note" data-account="none guest" lang="en">You start as a guest. Your progress is tied to this browser and may be lost if you clear its data.</p>
+      <p class="note" data-account="google" lang="ko" hidden>구글 계정으로 로그인했습니다. 다른 기기에서도 같은 구글 계정으로 이어 할 수 있습니다.</p>
+      <p class="note" data-account="google" lang="en" hidden>You are signed in with Google. Use the same Google account to continue on another device.</p>
+      <button type="button" id="logout" class="quiet" data-account="google" hidden><span lang="ko">로그아웃</span><span lang="en">Log out</span></button>
       <button type="button" id="delete" class="quiet" hidden><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
       <noscript>자바스크립트를 켜야 시작할 수 있습니다. / Please enable JavaScript to play.</noscript>
     </form>
@@ -76,19 +83,27 @@ layout: null
 <dialog id="confirm" class="panel" aria-labelledby="confirm-title">
   <h2 id="confirm-title"><span lang="ko">계정을 지울까요?</span><span lang="en">Delete your account?</span></h2>
   <div lang="ko">
-    <p>이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
-    <ul><li>로그인 정보와 프로필</li><li>카드, 덱, 재화</li><li>전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
+    <p data-account="none guest">이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
+    <p data-account="google" hidden>구글로 로그인한 혼마당 계정에서 아래 정보가 바로 지워집니다. 구글 계정 자체는 지워지지 않습니다.</p>
+    <ul><li>로그인 정보와 프로필</li><li data-account="google" hidden>구글 연결 정보(이메일, 이름, 사진 주소)</li><li>카드, 덱, 재화</li><li>전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
     <p><strong>지운 계정은 되살릴 수 없습니다.</strong> 대전 중에는 지울 수 없습니다.</p>
   </div>
   <div lang="en">
-    <p>These will be deleted right away from the guest account in this browser:</p>
-    <ul><li>Sign-in data and profile</li><li>Cards, decks and currency</li><li>Match, rank, reward, draw and puzzle records</li></ul>
+    <p data-account="none guest">These will be deleted right away from the guest account in this browser:</p>
+    <p data-account="google" hidden>These will be deleted right away from the Honmadang account you signed in to with Google. Your Google account itself is not deleted.</p>
+    <ul><li>Sign-in data and profile</li><li data-account="google" hidden>Linked Google details (email, name, photo address)</li><li>Cards, decks and currency</li><li>Match, rank, reward, draw and puzzle records</li></ul>
     <p><strong>Deleted accounts cannot be restored.</strong> You cannot delete your account during a match.</p>
   </div>
   <div class="actions">
     <button type="button" id="erase" class="danger"><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
     <button type="button" class="quiet" data-close><span lang="ko">취소</span><span lang="en">Cancel</span></button>
   </div>
+</dialog>
+<dialog id="ask" class="panel" aria-labelledby="ask-title">
+  <h2 id="ask-title"></h2>
+  <p id="ask-body"></p>
+  <div id="ask-checks"></div>
+  <div class="actions"><button type="button" id="ask-yes"></button><button type="button" id="ask-no" class="quiet"></button></div>
 </dialog>
 <dialog id="document" class="panel">
   <p><a target="_blank" rel="noopener"></a></p>
