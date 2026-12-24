@@ -8,6 +8,11 @@ other: delete-account
 
 # Delete your Honmadang account and data
 
+> **We corrected statements that did not match the facts (2026-12-24).** How we handle data has not changed.
+>
+> - "Pseudonymous only" is true only for the logs of our own game servers. The access logs of the providers that handle our traffic may contain your IP address.
+> - We added provider access logs, and the sign-in logs kept for 1 day, to the "What is kept" table.
+
 Game: Honmadang · Operator: XRX STUDIO, Inc.
 
 ## On the start page (fastest)
@@ -37,7 +42,9 @@ Your account (sign-in data), profile (nickname, tag number, picture, title), own
 | Data | How long | Why |
 |---|---|---|
 | Results of matches against other players (in your opponent's history) | Until the opponent deletes their account | To keep the opponent's record and rating. Your account, nickname, tag, picture and deck are removed and shown as "Departed Madangkkun" |
-| Server error logs and access logs | 30 days | Pseudonymous only, deleted after 30 days |
+| Game server error logs and access logs | 30 days | Pseudonymous only, with no IP addresses. Deleted after 30 days |
+| Access logs of our providers (Supabase, Cloudflare, GitHub) | 1 day at Supabase; under each company's own policy at Cloudflare and GitHub | They may contain your IP address. We cannot delete them ourselves |
+| Sign-in logs (account ID, IP address, browser type) | 1 day | To block unauthorized access and check sign-in errors. Deleted after this period |
 | Database backups | Within 30 days | Data left in daily backups is also deleted within 30 days |
 | Deletion marker (an encrypted form of your account ID) | Kept | To confirm that the account was deleted, and to delete again any data restored from a backup. It holds no nickname or other data |
 

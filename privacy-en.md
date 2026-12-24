@@ -8,6 +8,12 @@ other: privacy
 
 # Honmadang Privacy Policy
 
+> **We corrected statements that did not match the facts (2026-12-24).** How we handle data has not changed.
+>
+> - Where IP addresses are kept: not in the logs of our own game servers. They are kept in sign-in session data and sign-in logs, and may also be kept in the access logs of the providers that handle our traffic (sections 1 and 2).
+> - When sign-in session data is deleted: it does not expire on its own and stays until you delete your account (section 2).
+> - Missing items: we added the browser type in sign-in session data, and the sign-in logs kept for 1 day (sections 1 and 2).
+
 Effective: 2026-12-24 · Operator: XRX STUDIO, Inc. · Contact: {{ site.support_email }}
 
 ## 1. What we collect and why
@@ -18,13 +24,14 @@ Effective: 2026-12-24 · Operator: XRX STUDIO, Inc. · Contact: {{ site.support_
 | Nickname, tag number (#1234), profile choices (profile picture, title, and cosmetics such as card backs and profile frames) | When you set your profile | To show you to opponents and on leaderboards |
 | Game data: owned cards, decks, currency balances and their history, draw, disenchant and craft history, puzzle records (attempt times, attempt counts, results, and solving steps), rewards | While you play | To run the game, keep records of random-item draws, and handle support requests |
 | Match data: in-match actions (cards played, attacks, turn ends, and so on), opponent, result, turns, start and end time, rating change, decks, replay data | When you play a match | Match history and ranking, cheating checks, bug fixing |
-| Sign-in session data (including IP address) | When you sign in | Keeping you signed in, blocking unauthorized access |
+| Sign-in session data (including IP address and browser type) | When you sign in | Keeping you signed in, blocking unauthorized access |
+| Sign-in log: time of sign-in, sign-in renewal and account deletion, account ID, IP address, browser type (guest accounts too) | When you sign in, your sign-in is renewed, or you delete your account | Blocking unauthorized access, checking sign-in errors |
 | Consent record: time of consent, terms version | When you agree on your first visit | Proof of consent |
 | (Only if you link a Google account; linking is coming soon) Google email, name, profile photo URL, Google account ID | When you link | Account linking and recovery, identity checks |
 
-- We do not separately collect device model, device IDs, advertising IDs, precise location, or contacts. Information your browser sends automatically when it connects (IP address, browser type) is used to deliver the game files and protect our servers, and is kept in server access logs for 30 days. Operating system, device type, and country are used only for the visit statistics below.
+- We do not separately collect device model, device IDs, advertising IDs, precise location, or contacts. Information your browser sends automatically when it connects (IP address, browser type) is used to deliver the game files, keep you signed in and protect our servers. The logs of the game servers we run do not contain IP addresses. IP addresses are kept in sign-in session data and sign-in logs, and may also be kept in the access logs of the providers that handle our traffic (Supabase, Cloudflare, GitHub). Operating system, device type, and country are used only for the visit statistics below.
 - The game is free and has no payment feature, so we collect no payment data.
-- IP addresses are kept only in sign-in session data and server access logs. They are also used briefly in server memory to block abusive traffic.
+- We also use IP addresses to block abusive traffic, but for that purpose only briefly, in server memory.
 - There is no chat. In-match emotes are not stored.
 - We do not show ads.
 - Visit statistics: we use Cloudflare Web Analytics to see whether the game page opens properly and how many visits it gets. It collects the page address (without anything after the question mark), the referring page, browser, operating system and device type, country, and page loading times. We do not link these statistics to game accounts. Cloudflare states that it does not use cookies or browser storage for these statistics and does not identify or track individual visitors. You can block it in your browser, and the game will still work.
@@ -41,12 +48,14 @@ Effective: 2026-12-24 · Operator: XRX STUDIO, Inc. · Contact: {{ site.support_
 
 - Account and game data: kept in the database until you delete your account. This includes match results (opponent, win or loss, how the match ended, number of turns, start and end times, match type, score and tier change, and the nickname, player number, profile choices, cosmetics and deck name used in that match), your cards, decks and currency balances, and your rank, progress and reward records. Game records from the Open Beta may be reset at the official launch; if they are, those records are deleted (Terms of Service, section 6).
 - Match replays (actions during a match), card lists of decks recorded in match results, currency change records, draw, Soul Pouch and exchange records, and puzzle submissions and attempts are, for now, also kept in the database until you delete your account. If we set rules to move or delete older records, we will update this policy and announce it first.
-- When you delete your account, your data is deleted from the database right away. We keep only an encrypted form of your account ID as a deletion marker, to confirm the deletion and to delete again any data restored from a backup.
-- Server access and error logs: 30 days, then deleted.
+- When you delete your account, your data is deleted from the database right away. Sign-in logs, provider access logs and backups remain as described below. We also keep an encrypted form of your account ID as a deletion marker, to confirm the deletion and to delete again any data restored from a backup.
+- Sign-in logs: not written to our game database. They are kept only in Supabase's log service for 1 day, then deleted. They stay for that 1 day even if you delete your account.
+- Game server access and error logs: kept under a pseudonym instead of your account ID, without IP addresses, for 30 days, then deleted.
+- Provider access logs: Supabase keeps its logs for 1 day. Cloudflare and GitHub keep their logs under their own policies, and we cannot delete them ourselves.
 - Match recovery files: deleted after the result is saved for matches that end normally; kept up to 30 days for investigation, then deleted, for matches whose result could not be saved or that were interrupted.
 - Database backups: made daily and deleted within 30 days. If you delete your account, your data in backups is also gone within 30 days.
 - Visit statistics: kept by Cloudflare, which reduces the data to about 10% after 7 days. We can view statistics for the past six months.
-- Sign-in session data (including IP address): while you stay signed in; deleted when the session expires or you delete your account.
+- Sign-in session data (including IP address and browser type): kept until you delete your account. If you only clear your browser's storage, the session data on the server stays until you delete your account.
 
 ## 3. Service providers
 
