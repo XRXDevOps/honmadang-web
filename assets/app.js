@@ -167,7 +167,7 @@ async function enter() {
   home.hidden = true;
   play.hidden = false;
   document.body.classList.add("playing");
-  color("#143d36");
+  color("#14151b");
   accountRun++;   // 첫 화면의 계정 읽기는 그만둔다
   messageKey = null;
   if (!WAITING.has(noticeKey)) tell("loading");
