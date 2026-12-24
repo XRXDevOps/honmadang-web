@@ -248,6 +248,16 @@ dialog .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}dialog 
   .side{gap:.9rem;padding-block:1rem}.title img{width:14.5rem}.prim{min-height:5rem;font-size:2.6rem}.acct{padding-top:1rem}.warn{margin-top:.5rem}
 }
 
+/* PC의 시작 단추: 한국어보다 긴 글자도 한 줄로 */
+@media(min-width:1000px) and (min-height:560px){
+  :is(:lang(en),:lang(ja),:lang(zh)) .side:has(:is(#consent,#closed):not([hidden])) .prim{font-size:2.25rem;white-space:nowrap}
+}
+/* 좁은 PC 폭: 긴 소식 제목이 눌려 화면이 길어지고 시작 단추가 밀려나지 않게 소식을 한 칸으로 쌓는다. */
+@media(min-width:1000px) and (max-width:1099px) and (min-height:560px){
+  :is(:lang(en),:lang(ja),:lang(zh)) .news{grid-template-columns:minmax(0,1fr)}
+  :is(:lang(en),:lang(ja),:lang(zh)) .news ul{grid-area:auto;border:0;padding:0}
+}
+
 /* 게임 화면. 첫 화면의 글꼴과 글자 크기를 따라가지 않게 px로 적는다. */
 body.playing{overflow:hidden}html:has(body.playing){background:#143d36}
 #play{position:fixed;inset:0;background:#143d36;color:#fff9e1;font:17px/1.6 system-ui,"Malgun Gothic",sans-serif;-webkit-text-stroke:0}
