@@ -7,5 +7,8 @@ layout: null
   "supabase_url": "{{ site.supabase_url }}",
   "supabase_publishable_key": "{{ site.supabase_publishable_key }}",
   "support_email": "{{ site.support_email }}",
-  "terms_version": "{{ site.terms_version }}"
+  "terms_version": "{{ site.terms_version }}",
+  "terms_minimum": "{{ site.terms_minimum }}",
+  "google_login": "{{ site.google_login }}",
+  "account_info": "{{ site.account_info }}"
 }

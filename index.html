@@ -1,15 +1,15 @@
 ---
 layout: null
 ---
-<!doctype html>
-<html lang="ko">
+{% capture list %}{% include_relative news/list.json %}{% endcapture %}<!doctype html>
+<html lang="ko" data-languages="{{ site.languages }}">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' {{ site.supabase_url }} https://*.trycloudflare.com https://api.honmadang.com; frame-src https://*.trycloudflare.com https://play.honmadang.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="origin">
 <meta name="description" content="도깨비, 여우, 저승사자가 카드가 되어 겨루는 한국 설화 카드 대전 게임. 설치 없이 웹에서 바로, 무료로 시작하세요. Free Korean folklore card game in your browser.">
-<meta name="theme-color" content="#143d36">
+<meta name="theme-color" content="#101117">
 <title>혼마당 - 한국 설화 카드 게임 | Honmadang</title>
 <link rel="canonical" href="https://honmadang.com/">
 <meta property="og:type" content="website">
@@ -25,89 +25,203 @@ layout: null
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","name":"혼마당","alternateName":["Honmadang","혼마당: 설화 카드 대전"],"url":"https://honmadang.com/"},
-{"@type":"VideoGame","name":"혼마당","alternateName":"Honmadang","url":"https://honmadang.com/","image":"https://honmadang.com/assets/share.jpg","description":"도깨비, 여우, 저승사자가 카드가 되어 겨루는 한국 설화 카드 대전 게임","genre":"Card game","gamePlatform":"Web browser","operatingSystem":"Any","applicationCategory":"GameApplication","inLanguage":["ko","en"],"publisher":{"@type":"Organization","name":"XRX STUDIO, Inc."},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@type":"VideoGame","name":"혼마당","alternateName":"Honmadang","url":"https://honmadang.com/","image":"https://honmadang.com/assets/share.jpg","description":"도깨비, 여우, 저승사자가 카드가 되어 겨루는 한국 설화 카드 대전 게임","genre":"Card game","gamePlatform":"Web browser","operatingSystem":"Any","applicationCategory":"GameApplication","inLanguage":{{ site.languages | split: " " | jsonify }},"publisher":{"@type":"Organization","name":"XRX STUDIO, Inc."},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 ]}
 </script>
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<link rel="preload" href="assets/brand.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<script type="module" src="assets/app.js?v=20261224b"></script>
+<link rel="preload" as="image" href="assets/home/p_B13.webp">
+<script src="assets/pick.js?v=20261225c"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261225c">
+<link rel="modulepreload" href="assets/language.js?v=20261225c">
+<link rel="modulepreload" href="assets/guest.js?v=20261225c">
+<link rel="modulepreload" href="assets/service.js?v=20261225c">
+<link rel="modulepreload" href="assets/bridge.js?v=20261225c">
+<link rel="modulepreload" href="assets/screen.js?v=20261225c">
+<script type="module" src="assets/app.js?v=20261225c"></script>
 </head>
 <body>
+<svg class="vh" aria-hidden="true">
+<symbol id="i-duel" viewBox="0 0 64 64"><g class="fb" transform="rotate(45 32 32)"><path d="M32 -3L37 5L36 41H28L27 5Z"/><rect x="20" y="41" width="24" height="6" rx="3"/><rect x="29" y="47" width="6" height="10"/><circle cx="32" cy="60" r="4.5"/></g><g class="fa" transform="rotate(-45 32 32)"><path d="M32 -3L37 5L36 41H28L27 5Z"/><rect x="20" y="41" width="24" height="6" rx="3"/><rect x="29" y="47" width="6" height="10"/><circle cx="32" cy="60" r="4.5"/></g></symbol>
+<symbol id="i-atk" viewBox="0 0 64 64"><path class="fa" d="M36 7C46 -1 63 14 57 27C53 35 43 35 37 41L19 59C14 64 2 52 7 46L25 27C31 21 29 13 36 7Z"/></symbol>
+<symbol id="i-hp" viewBox="0 0 64 64"><path class="fa" d="M32 59L8 35C-4 22 7 6 20 7C26 8 30 12 32 17C34 12 38 8 44 7C57 6 68 22 56 35Z"/></symbol>
+<symbol id="i-next" viewBox="0 0 64 64"><path class="fa" d="M18 6L48 32L18 58Z"/></symbol>
+<symbol id="i-down" viewBox="0 0 64 64"><path class="fa" d="M8 20H56L32 48Z"/></symbol>
+<symbol id="i-lock" viewBox="0 0 64 64"><path class="fa" fill-rule="evenodd" d="M16 27V20A16 16 0 0 1 48 20V27H52A4 4 0 0 1 56 31V56A4 4 0 0 1 52 60H12A4 4 0 0 1 8 56V31A4 4 0 0 1 12 27ZM24 27H40V20A8 8 0 0 0 24 20Z"/></symbol>
+</svg>
 <div id="home">
-  <a class="banner" href="news/#notice-google-login-01">
-    <span lang="ko">2026-12-31부터 구글 로그인이 열리고, 개인정보처리방침과 이용약관이 바뀝니다. <u>자세히 보기</u></span>
-    <span lang="en">Google sign-in opens on 2026-12-31, and our Privacy Policy and Terms of Service will change. <u>Read more</u></span>
-  </a>
-  <header>
-    <div class="languages" role="group" aria-label="언어 / Language">
-      <button type="button" data-language="ko" lang="ko">한국어</button>
-      <button type="button" data-language="en" lang="en">English</button>
-    </div>
+  <header class="bar">
+    <a class="mark y" href="#home" data-text="page.name">혼마당</a>
+    <nav aria-label="둘러보기" data-label="home.nav.label"><a href="news/" data-text="page.news">소식</a><a href="#cards" data-text="home.nav.cards">카드</a><a href="#rules" data-text="home.nav.rules">배우는 법</a><a href="#shots" data-text="home.nav.shots">게임 화면</a></nav>
+    <div class="lang"><select id="language" aria-label="언어 / Language" data-label="page.languages">
+      {% if site.languages contains "ko" %}<option value="ko" lang="ko">한국어</option>{% endif %}
+      {% if site.languages contains "en" %}<option value="en" lang="en">English</option>{% endif %}
+      {% if site.languages contains "ja" %}<option value="ja" lang="ja">日本語</option>{% endif %}
+      {% if site.languages contains "zh-Hans" %}<option value="zh-Hans" lang="zh-Hans">简体中文</option>{% endif %}
+      {% if site.languages contains "zh-Hant" %}<option value="zh-Hant" lang="zh-Hant">繁體中文</option>{% endif %}
+    </select><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></div>
   </header>
-  <main>
-    <div class="brand">
-      <img src="assets/seal.webp" width="320" height="320" alt="">
-      <h1><span lang="ko">혼마당</span><span lang="en">Honmadang</span></h1>
-      <strong class="badge"><span lang="ko">오픈 베타</span><span lang="en">Open Beta</span></strong>
-      <p lang="ko">도깨비, 여우, 저승사자가 카드가 되어 겨룹니다. 웹에서 바로, 무료로.</p>
-      <p lang="en">Dokkaebi, foxes and underworld messengers clash as cards. Free, right in your browser.</p>
+  <main class="hero">
+    <div class="key" aria-hidden="true">
+      <div class="fold rare"><img src="assets/home/p_A05.webp" width="400" height="1024" alt=""><span class="y" data-text="home.card.A05.name">아궁이 도깨비</span></div>
+      <div class="fold legendary"><img src="assets/home/p_B13.webp" width="400" height="1024" alt=""><span class="y" data-text="home.card.B13.name">구미호</span></div>
+      <div class="fold rare"><img src="assets/home/p_C04.webp" width="400" height="1024" alt=""><span class="y" data-text="home.card.C04.name">일직사자</span></div>
+      <div class="fold common"><img src="assets/home/p_D02.webp" width="400" height="1024" alt=""><span class="y" data-text="home.card.D02.name">호랑이</span></div>
+      <div class="fold legendary"><img src="assets/home/p_C08.webp" width="400" height="1024" alt=""><span class="y" data-text="home.card.C08.name">바리공주</span></div>
     </div>
-    <form id="entry" class="panel">
-      <p id="message" role="status" hidden></p>
-      <fieldset id="consent">
-        <p class="reset"><span lang="ko">오픈 베타 기간의 기록은 정식 공개 때 초기화될 수 있습니다.</span><span lang="en">Records from the Open Beta may be reset at the official launch.</span></p>
-        <label><input type="checkbox" id="agree">
-          <span lang="ko"><a href="terms" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다</span>
-          <span lang="en">I agree to the <a href="terms-en" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy-en" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+    <div class="side">
+      <div class="title">
+        <h1><img class="ko" src="assets/home/title-ko.webp" width="760" height="405" alt="혼마당" loading="lazy"><img class="en" src="assets/home/title-en.webp" width="760" height="186" alt="Honmadang" loading="lazy"></h1>
+        <p data-text="page.intro">도깨비, 여우, 저승사자가 카드가 되어 겨룹니다.
+웹에서 바로, 무료로.</p>
+      </div>
+      <form id="entry" class="entry">
+        <p id="message" role="status" hidden></p>
+        <div id="closed" class="closed n" role="status" hidden><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><p><b data-text="home.maint.title">서버 점검 중</b><span data-text="status.maintenance">점검 중입니다. 잠시 뒤 다시 와 주세요.</span> <a href="news/" data-text="home.maint.more">점검 안내 보기</a></p></div>
+        <fieldset id="consent" class="agree n">
+          <p data-text="page.reset">오픈 베타 기간의 기록은 정식 공개 때 초기화될 수 있습니다.</p>
+          <label><input type="checkbox" id="agree">
+          <span id="agree-text"><a href="terms" data-document="terms" data-text="page.agreeTerms" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy" data-document="privacy" data-text="page.agreePrivacy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다</span></label>
         <label><input type="checkbox" id="age">
-          <span lang="ko">만 14세 이상입니다</span><span lang="en">I am 14 or older</span></label>
-      </fieldset>
-      <button id="start" class="primary" disabled><span lang="ko">시작</span><span lang="en">Start</span></button>
-      <p class="note" lang="ko">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p>
-      <p class="note" lang="en">You start as a guest. Your progress is tied to this browser and may be lost if you clear its data.</p>
-      <button type="button" id="delete" class="quiet" hidden><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
-      <noscript>자바스크립트를 켜야 시작할 수 있습니다. / Please enable JavaScript to play.</noscript>
-    </form>
+          <span data-text="page.age">만 14세 이상입니다</span></label>
+        </fieldset>
+        <button id="start" class="btn n prim" disabled><svg class="i" aria-hidden="true"><use href="#i-duel"/></svg><span data-text="home.start.guest">게스트로 시작</span></button>
+        {% if site.google_login == "on" %}<button type="button" id="google" class="google" hidden><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-text="google.signGoogle">Google 계정으로 계속하기</span></button>
+        {% else %}<button type="button" class="btn n" data-when="none open" disabled><span data-text="google.signGoogle">Google 계정으로 계속하기</span> <span class="soon" data-text="home.google.soon">12월 31일부터</span></button>
+        {% endif %}<noscript><p class="closed n">자바스크립트를 켜야 시작할 수 있습니다. / Please enable JavaScript to play.</p></noscript>
+      </form>
+      <section class="acct n" aria-label="내 계정" data-label="home.account.label">
+        <div data-when="none"><h2 data-text="home.account.welcome">처음 오셨나요?</h2><p class="warn" data-text="home.account.firstNote">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p></div>
+        <div class="who" data-when="ready" hidden><img id="portrait" width="192" height="192" alt=""><div><strong><span id="nickname"></span><small id="number"></small></strong>
+          <span id="rank" class="rank"></span><span data-when="guest" class="kind" data-text="home.account.guest">게스트 계정</span><span data-when="google" class="kind" data-text="home.account.google">구글 연결됨</span></div></div>
+        <dl id="stats" class="stats" data-when="ready" hidden><div><dt data-text="home.account.yeopjeon">엽전</dt><dd id="coins"></dd></div><div><dt data-text="home.account.cards">카드</dt><dd id="cards-owned"></dd></div><div><dt data-text="home.account.record">전적</dt><dd id="record"></dd></div></dl>
+        <div data-when="loading" role="status" hidden><div class="who" aria-hidden="true"><span class="ph sk"></span><div><div class="sk l"></div><div class="sk l s"></div></div></div><p class="warn" data-text="home.account.loading">내 계정을 불러오고 있습니다.</p></div>
+        <div data-when="error" role="status" hidden><h2 data-text="home.account.errorTitle">계정 정보를 불러오지 못했습니다</h2><p class="warn"><span data-text="home.account.errorBody">잠시 뒤 다시 시도해 주세요.</span> <span data-text="home.account.errorPlay">게임은 바로 이어서 할 수 있습니다.</span></p><button type="button" id="reload" class="btn n" data-text="home.account.retry">다시 시도</button></div>
+        <div data-when="unknown guest" hidden><h2 data-text="home.account.guest">게스트 계정</h2></div>
+        <div data-when="unknown google" hidden><h2 data-text="home.account.google">구글 연결됨</h2></div>
+        <div data-when="guest settled" hidden><p class="warn" data-text="home.account.guestNote">기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p></div>
+        <div data-when="google settled" hidden><p class="warn" data-text="home.account.googleNote">다른 기기에서도 같은 구글 계정으로 이어 할 수 있습니다.</p></div>
+        {% if site.google_login == "on" %}<div class="conn" data-when="guest" hidden><button type="button" id="link" class="google"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span data-text="google.linkGoogle">Google 계정에 연결하기</span></button></div>
+        {% else %}<div class="conn" data-when="guest settled" hidden><button type="button" class="btn n" disabled><span data-text="google.linkGoogle">Google 계정에 연결하기</span> <span class="soon" data-text="home.google.soon">12월 31일부터</span></button></div>
+        {% endif %}<div class="links" data-when="saved" hidden>{% if site.google_login == "on" %}<button type="button" id="other" class="text" data-when="guest" data-text="google.otherGoogle">게스트 대신 Google 계정으로 시작</button>{% endif %}<button type="button" id="logout" class="text" data-when="google" data-text="google.logout">로그아웃</button><button type="button" id="delete" class="text warnq" data-text="page.delete">계정 삭제</button></div>
+      </section>
+    </div>
+    <section class="news n" id="news" aria-label="소식" data-label="page.news" data-list="{{ list | escape }}">
+      <header><h2 data-text="page.news">소식</h2><a class="more" href="news/"><span data-text="home.news.more">전체 보기</span> <svg class="i" aria-hidden="true"><use href="#i-next"/></svg></a></header>
+      <div class="pinned"></div>
+      <ul></ul>
+      <p hidden class="none" data-text="home.news.none">아직 소식이 없어요</p>
+    </section>
   </main>
+  <section class="gallery" id="cards">
+    <div class="head"><h2 data-text="home.cards.title">옛이야기에서 온 카드</h2></div>
+    <div class="big" data-panel="B13">
+      <img src="assets/home/w_B13.webp" width="1216" height="1024" alt="" loading="lazy">
+      <div class="say">
+        <p class="rc"><span data-text="home.tribe.fox">여우</span> · <span data-text="home.rarity.legendary">전설</span></p>
+        <h3 data-text="home.card.B13.name">구미호</h3>
+        <p data-text="home.card.B13.flavor">천 년 묵은 아홉 꼬리 여우, 판 전체를 홀린다</p>
+        <p class="ab"><span data-text="home.cards.cost" data-n="6">비용 6</span><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>4</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>5</span></p>
+      </div>
+    </div>
+    <div class="big" data-panel="C04" hidden>
+      <img src="assets/home/w_C04.webp" width="1216" height="1024" alt="" loading="lazy">
+      <div class="say">
+        <p class="rc"><span data-text="home.tribe.underworld">저승</span> · <span data-text="home.rarity.rare">희귀</span></p>
+        <h3 data-text="home.card.C04.name">일직사자</h3>
+        <p data-text="home.card.C04.flavor">낮을 맡은 저승 차사, 해 지기 전에 일을 끝낸다</p>
+        <p class="ab"><span data-text="home.cards.cost" data-n="3">비용 3</span><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>3</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>3</span></p>
+      </div>
+    </div>
+    <div class="big" data-panel="A05" hidden>
+      <img src="assets/home/w_A05.webp" width="1216" height="1024" alt="" loading="lazy">
+      <div class="say">
+        <p class="rc"><span data-text="home.tribe.dokkaebi">도깨비</span> · <span data-text="home.rarity.rare">희귀</span></p>
+        <h3 data-text="home.card.A05.name">아궁이 도깨비</h3>
+        <p data-text="home.card.A05.flavor">아궁이에서 튄 불똥이 따끔하게 날아든다</p>
+        <p class="ab"><span data-text="home.cards.cost" data-n="2">비용 2</span><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>2</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>2</span></p>
+      </div>
+    </div>
+    <div class="big" data-panel="D02" hidden>
+      <img src="assets/home/w_D02.webp" width="1216" height="1024" alt="" loading="lazy">
+      <div class="say">
+        <p class="rc"><span data-text="home.tribe.spirit_beast">영물</span> · <span data-text="home.rarity.common">일반</span></p>
+        <h3 data-text="home.card.D02.name">호랑이</h3>
+        <p data-text="home.card.D02.flavor">산신령의 심부름꾼, 고개마다 큰 발자국이 남는다</p>
+        <p class="ab"><span data-text="home.cards.cost" data-n="3">비용 3</span><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>3</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>2</span></p>
+      </div>
+    </div>
+    <div class="big" data-panel="C08" hidden>
+      <img src="assets/home/w_C08.webp" width="1216" height="1024" alt="" loading="lazy">
+      <div class="say">
+        <p class="rc"><span data-text="home.tribe.deity">신령</span> · <span data-text="home.rarity.legendary">전설</span></p>
+        <h3 data-text="home.card.C08.name">바리공주</h3>
+        <p data-text="home.card.C08.flavor">버려진 일곱째 공주가 서천의 약물을 길어 부모를 살렸다</p>
+        <p class="ab"><span data-text="home.cards.cost" data-n="7">비용 7</span><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>4</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>6</span></p>
+      </div>
+    </div>
+    <div class="picks">
+      <button type="button" class="card legendary" data-pick="B13" aria-pressed="true"><img src="assets/home/c_B13.webp" width="320" height="549" alt="" loading="lazy"><span class="c" aria-hidden="true">6</span><span class="nm" data-text="home.card.B13.name">구미호</span><span class="ah" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>4</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>5</span></span></button>
+      <button type="button" class="card rare" data-pick="C04" aria-pressed="false"><img src="assets/home/c_C04.webp" width="320" height="549" alt="" loading="lazy"><span class="c" aria-hidden="true">3</span><span class="nm" data-text="home.card.C04.name">일직사자</span><span class="ah" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>3</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>3</span></span></button>
+      <button type="button" class="card rare" data-pick="A05" aria-pressed="false"><img src="assets/home/c_A05.webp" width="320" height="549" alt="" loading="lazy"><span class="c" aria-hidden="true">2</span><span class="nm" data-text="home.card.A05.name">아궁이 도깨비</span><span class="ah" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>2</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>2</span></span></button>
+      <button type="button" class="card common" data-pick="D02" aria-pressed="false"><img src="assets/home/c_D02.webp" width="320" height="549" alt="" loading="lazy"><span class="c" aria-hidden="true">3</span><span class="nm" data-text="home.card.D02.name">호랑이</span><span class="ah" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>3</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>2</span></span></button>
+      <button type="button" class="card legendary" data-pick="C08" aria-pressed="false"><img src="assets/home/c_C08.webp" width="320" height="549" alt="" loading="lazy"><span class="c" aria-hidden="true">7</span><span class="nm" data-text="home.card.C08.name">바리공주</span><span class="ah" aria-hidden="true"><span><svg class="i" aria-hidden="true"><use href="#i-atk"/></svg>4</span><span><svg class="i" aria-hidden="true"><use href="#i-hp"/></svg>6</span></span></button>
+    </div>
+  </section>
+  <section class="learn" id="rules"><div class="sec">
+    <div>
+      <h2 data-text="home.rules.title">이렇게 겨룹니다</h2>
+      <ol class="steps">
+        <li><span class="no" aria-hidden="true">1</span><div><h3 data-text="home.rules.1.title">호리병에 카드를 넣어 도깨비불을</h3><p data-text="home.rules.1.body">차례마다 손패 1장을 호리병에 넣어 매 차례 쓸 도깨비불을 늘립니다. 최대 10개.</p></div></li>
+        <li><span class="no" aria-hidden="true">2</span><div><h3 data-text="home.rules.2.title">도깨비불로 카드 내기</h3><p data-text="home.rules.2.body">비용만큼 도깨비불을 써서 카드를 냅니다. 유닛은 판의 빈 칸에 끌어다 놓으세요.</p></div></li>
+        <li><span class="no" aria-hidden="true">3</span><div><h3 data-text="home.rules.3.title">유닛으로 공격</h3><p data-text="home.rules.3.body">유닛은 내 차례마다 한 번 공격합니다. 상대 체력 15를 0으로 만들면 이깁니다.</p></div></li>
+      </ol>
+    </div>
+    <img class="shot" src="assets/shots/battle.webp" width="1440" height="810" alt="대전 화면" data-alt="home.shots.battle.alt" loading="lazy">
+  </div></section>
+  <section class="sec" id="shots">
+    <h2 data-text="home.shots.title">게임 화면</h2>
+    <div class="sg">
+      <figure><img class="shot" src="assets/shots/deck.webp" width="1440" height="810" alt="덱 짜기 화면" data-alt="home.shots.deck.alt" loading="lazy"><figcaption><b data-text="home.shots.deck.title">덱 짜기</b><span data-text="home.shots.deck.body">20~40장으로 나만의 덱을 짭니다. 처음에는 시작 덱 여섯 벌을 드립니다.</span></figcaption></figure>
+      <figure><img class="shot" src="assets/shots/lobby.webp" width="1440" height="810" alt="로비 화면" data-alt="home.shots.lobby.alt" loading="lazy"><figcaption><b data-text="home.shots.lobby.title">로비</b><span data-text="home.shots.lobby.body">대전과 카드, 덱, 퍼즐이 모이는 달밤의 마당입니다.</span></figcaption></figure>
+    </div>
+  </section>
   <footer>
-    <nav lang="ko" aria-label="안내"><a href="news/">소식</a><a href="terms">이용약관</a><a href="privacy">개인정보처리방침</a><a href="odds">뽑기 확률</a><a href="delete-account">계정 삭제 안내</a></nav>
-    <nav lang="en" aria-label="Information"><a href="news/">News</a><a href="terms-en">Terms</a><a href="privacy-en">Privacy</a><a href="odds-en">Draw odds</a><a href="delete-account-en">Account deletion</a></nav>
+    <nav aria-label="안내" data-label="page.menu"><a href="terms" data-document="terms" data-text="page.terms">이용약관</a><a href="privacy" data-document="privacy" data-text="page.privacy">개인정보처리방침</a><a href="odds" data-document="odds" data-text="page.odds">뽑기 확률</a><a href="delete-account" data-document="delete-account" data-text="page.deleteGuide">계정 삭제 안내</a></nav>
     <p>XRX STUDIO, Inc. · <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></p>
   </footer>
 </div>
 <div id="play" hidden>
-  <div id="cover" hidden><button type="button" id="continue"><span lang="ko">눌러서 계속</span><span lang="en">Tap to continue</span></button></div>
-  <button type="button" id="full" hidden><span lang="ko">전체 화면</span><span lang="en">Full screen</span></button>
+  <div id="cover" hidden><button type="button" id="continue" data-text="page.continue">눌러서 계속</button></div>
+  <button type="button" id="full" hidden data-text="page.full">전체 화면</button>
   <div id="notice" class="panel" role="status">
     <p></p>
     <div class="actions">
-      <button type="button" id="retry" class="primary" hidden><span lang="ko">다시 연결</span><span lang="en">Reconnect</span></button>
-      <button type="button" id="leave" class="quiet"><span lang="ko">첫 화면</span><span lang="en">Home</span></button>
+      <button type="button" id="retry" class="primary" hidden data-text="page.reconnect">다시 연결</button>
+      <button type="button" id="leave" class="quiet" data-text="page.home">첫 화면</button>
     </div>
   </div>
 </div>
-<dialog id="confirm" class="panel" aria-labelledby="confirm-title">
-  <h2 id="confirm-title"><span lang="ko">계정을 지울까요?</span><span lang="en">Delete your account?</span></h2>
-  <div lang="ko">
-    <p>이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
-    <ul><li>로그인 정보와 프로필</li><li>카드, 덱, 재화</li><li>전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
-    <p><strong>지운 계정은 되살릴 수 없습니다.</strong> 대전 중에는 지울 수 없습니다.</p>
-  </div>
-  <div lang="en">
-    <p>These will be deleted right away from the guest account in this browser:</p>
-    <ul><li>Sign-in data and profile</li><li>Cards, decks and currency</li><li>Match, rank, reward, draw and puzzle records</li></ul>
-    <p><strong>Deleted accounts cannot be restored.</strong> You cannot delete your account during a match.</p>
-  </div>
+<dialog id="confirm" aria-labelledby="confirm-title"><div class="n">
+  <h2 id="confirm-title" data-text="page.deleteTitle">계정을 지울까요?</h2>
+  <p data-account="none guest" data-text="page.deleteBody">이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
+  <p data-account="google" data-text="google.deleteBody" hidden>구글로 로그인한 혼마당 계정에서 아래 정보가 바로 지워집니다. 구글 계정 자체는 지워지지 않습니다.</p>
+  <ul><li data-text="page.deleteProfile">로그인 정보와 프로필</li><li data-account="google" data-text="google.deleteLink" hidden>구글 연결 정보(이메일, 이름, 사진 주소)</li><li data-text="page.deleteCards">카드, 덱, 재화</li><li data-text="page.deleteRecords">전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
+  <p><strong data-text="page.deleteFinal">지운 계정은 되살릴 수 없습니다.</strong> <span data-text="page.deleteMatch">대전 중에는 지울 수 없습니다.</span></p>
   <div class="actions">
-    <button type="button" id="erase" class="danger"><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
-    <button type="button" class="quiet" data-close><span lang="ko">취소</span><span lang="en">Cancel</span></button>
+    <button type="button" id="erase" class="btn n red" data-text="page.delete">계정 삭제</button>
+    <button type="button" class="btn n" data-close data-text="page.cancel">취소</button>
   </div>
-</dialog>
-<dialog id="document" class="panel">
+</div></dialog>
+<dialog id="ask" aria-labelledby="ask-title"><div class="n">
+  <h2 id="ask-title"></h2>
+  <p id="ask-body"></p>
+  <div id="ask-checks"></div>
+  <div class="actions"><button type="button" id="ask-yes" class="btn n"></button><button type="button" id="ask-no" class="btn n"></button></div>
+</div></dialog>
+<dialog id="document"><div class="n">
   <p><a target="_blank" rel="noopener"></a></p>
-  <div class="actions"><button type="button" class="quiet" data-close><span lang="ko">닫기</span><span lang="en">Close</span></button></div>
-</dialog>
+  <div class="actions"><button type="button" class="btn n" data-close data-text="page.close">닫기</button></div>
+</div></dialog>
 </body>
 </html>

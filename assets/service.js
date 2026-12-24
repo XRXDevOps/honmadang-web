@@ -8,6 +8,11 @@ const allowed = (value, env, own) =>
 export const isGameAddress = (value, env) => allowed(value, env, GAME);
 export const isApiAddress = (value, env) => allowed(value, env, API);
 
+const day = (version) => /^\d{4}-\d{2}-\d{2}$/.test(version) ? Date.parse(version + "T00:00:00Z") : NaN;
+/** 이 버전에 동의한 사람에게 다시 묻지 않아도 되는가. 지금 버전이거나, 날짜가 최소 버전 이후여야 한다. */
+export const coversConsent = (version, { terms_version: current, terms_minimum: minimum }) =>
+  !!version && (version === current || day(version) >= day(minimum));
+
 export function createService(config, { fetch: send = (...a) => fetch(...a) } = {}) {
   const options = (extra) => ({ cache: "no-store", credentials: "omit", redirect: "error",
     signal: AbortSignal.timeout(15_000), ...extra });
@@ -39,17 +44,43 @@ export function createService(config, { fetch: send = (...a) => fetch(...a) } = 
     addresses,
     /**
      * 동의를 서버에 남긴다. false면 다시 시도한다.
-     * 서버의 약관 버전이 이 화면에서 동의한 버전과 다르면 보내지 않는다. 그때는 게임이 새 약관을 직접 묻는다.
+     * version은 그 사람이 실제로 동의한 버전이다. 옛 버전에 동의한 사람을 새 버전으로 바꿔 보내지 않는다.
+     * minimum을 모르는 옛 서버에서 버전이 다르거나 서버가 이 버전을 받지 않으면, 게임이 약관을 직접 묻는다.
      */
     async recordConsent(api, token, version) {
       try {
         const state = await call(api, "/api/consent", token);
         if (!state.ok) return false;
-        const { required, accepted } = await state.json();
-        if (accepted || required !== version) return true;
-        return (await call(api, "/api/consent", token,
-          { method: "PUT", body: JSON.stringify({ version, age14: true }) })).ok;
+        const { required, accepted, minimum } = await state.json();
+        if (accepted || !minimum && required !== version) return true;
+        const saved = await call(api, "/api/consent", token,
+          { method: "PUT", body: JSON.stringify({ version, age14: true }) });
+        return saved.ok || saved.status === 400 && (await saved.json()).error?.code === "bad_version";
       } catch { return false; }
+    },
+    /**
+     * 첫 화면의 「내 계정」에 보일 값. 닉네임을 못 받으면 null이고, 나머지는 받지 못한 값만 빠진다.
+     * 이 요청들은 서버가 그날의 첫 접속으로 센다(하루 첫 접속 엽전, 접속 선물).
+     */
+    async account(api, token) {
+      const read = async (path) => {
+        try {
+          const response = await call(api, path, token);
+          return response.ok ? await response.json() : null;
+        } catch { return null; }
+      };
+      const me = await read("/api/me");
+      if (!me?.nickname) return null;
+      const [wallet, cards, history] = await Promise.all(["/api/wallet", "/api/cards", "/api/history"].map(read));
+      const count = (value) => Number.isSafeInteger(value) ? value : null;
+      return {
+        nickname: String(me.nickname), number: me.number > 0 ? String(me.number).padStart(4, "0") : null, portrait: me.profileKey,
+        rank: me.ranked?.record ? { tier: me.ranked.record.tierKey, step: me.ranked.record.stepKey } : null,
+        matchesLeft: count(me.rank?.remainingQuickMatches) ?? 0,
+        coins: count(wallet?.balance),
+        cards: cards && count(Object.values(cards).reduce((sum, copies) => sum + copies, 0)),
+        wins: count(history?.wins), losses: count(history?.losses)
+      };
     },
     /** true: 지워짐, "busy": 대전 중, false: 실패 */
     async deleteAccount(api, token) {

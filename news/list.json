@@ -46,7 +46,10 @@
     "kind": "notice",
     "title": {
       "ko": "혼마당 오픈 베타 시작",
-      "en": "Honmadang Open Beta Is Live"
+      "en": "Honmadang Open Beta Is Live",
+      "ja": "Honmadangオープンベータ開始",
+      "zh-Hans": "Honmadang 公开测试开始",
+      "zh-Hant": "Honmadang 公開測試開始"
     },
     "anchor": "notice-launch-01"
   }
