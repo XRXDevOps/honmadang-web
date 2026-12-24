@@ -78,3 +78,5 @@ other: terms-en
 ## 9. 사업자 정보
 
 XRX STUDIO, Inc. · 미국 델라웨어주 법인 · 대표 PARK SUNG JOON(박성준) · 주소 2810 N Church St STE 89944, Wilmington, DE 19802, USA · 전화 +1 (302) 246-7609 · 문의 {{ site.support_email }}
+
+[이전 버전 (2026-12-24)](terms-20261224)

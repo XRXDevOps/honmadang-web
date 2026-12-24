@@ -59,3 +59,5 @@ Your account (sign-in data and data received from Google), profile (nickname, ta
 - Deleted accounts cannot be restored, and remaining currencies are lost.
 
 You can also ask us to delete only part of your data by the same email.
+
+[Earlier version (2026-12-24)](delete-account-20261224-en)

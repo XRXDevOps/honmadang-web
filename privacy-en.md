@@ -115,3 +115,5 @@ XRX STUDIO, Inc. · a corporation organized under the laws of Delaware, USA · F
 ## 8. Changes
 
 We announce changes on the start page, the news page and this page 7 days before they take effect, or 30 days before if a change is less favorable to you.
+
+[Earlier version (2026-12-24)](privacy-20261224-en)

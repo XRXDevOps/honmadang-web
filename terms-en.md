@@ -78,3 +78,5 @@ If you do any of the following, we may warn you, suspend your account for a set 
 ## 9. Business information
 
 XRX STUDIO, Inc. · a corporation organized under the laws of Delaware, USA · Founder PARK SUNG JOON · 2810 N Church St STE 89944, Wilmington, DE 19802, USA · Tel +1 (302) 246-7609 · {{ site.support_email }}
+
+[Earlier version (2026-12-24)](terms-20261224-en)
