@@ -11,7 +11,7 @@ supabase_publishable_key: "sb_publishable_m0gddIvqhoEdTdfv5N4nfQ_4hnl7mVE"
 # 구글 버튼: "on"일 때만 보인다. 처리방침 안내 기간이 끝나기 전에는 "off"로 둔다.
 google_login: "off"
 # 첫 화면과 소식에서 고를 수 있는 언어. 공개된 게임이 지원하는 언어만 적는다. 모두 켜면 "ko en ja zh-Hans zh-Hant".
-languages: "ko en"
+languages: "ko en ja zh-Hans zh-Hant"
 # 첫 화면의 「내 계정」에 닉네임, 엽전, 카드 수를 불러온다. 서버에 GET /api/me/summary가 있어야 한다. 끄려면 "off".
 account_info: "on"
 exclude: [README.md]
