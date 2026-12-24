@@ -62,6 +62,7 @@ function render() {
   notice.firstElementChild.textContent = noticeKey ? text[noticeKey] : "";
   $("retry").hidden = noticeKey !== "dropped";
   $("cover").hidden = play.hidden || !screenMode.lost();
+  $("full").hidden = play.hidden || !screenMode.offered();
 }
 const hasConsent = (session) => !!session && session.consent?.version === config.terms_version;
 const say = (key) => { messageKey = key; render(); };
@@ -207,7 +208,7 @@ async function boot() {
   $("delete").onclick = () => $("confirm").showModal();
   $("erase").onclick = deleteAccount;
   $("retry").onclick = enter;
-  $("continue").onclick = async () => { await screenMode.enter(); frame?.focus(); };
+  $("continue").onclick = $("full").onclick = async () => { await screenMode.enter(); frame?.focus(); };
   $("leave").onclick = () => leave(null);
   window.addEventListener("popstate", () => history.state?.play && hasConsent(guest.current()) ? enter() : showHome());
   window.visualViewport?.addEventListener("resize", fit);
