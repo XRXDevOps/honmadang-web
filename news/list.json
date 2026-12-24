@@ -1,5 +1,15 @@
 [
   {
+    "id": "notice-survey-01",
+    "date": "2026-12-24",
+    "kind": "notice",
+    "title": {
+      "ko": "오픈 베타 설문에 참여해 주세요",
+      "en": "Take Our Open Beta Survey"
+    },
+    "anchor": "notice-survey-01"
+  },
+  {
     "id": "notice-launch-01",
     "date": "2026-12-24",
     "kind": "notice",
