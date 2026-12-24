@@ -8,6 +8,8 @@ other: terms
 
 # Honmadang Terms of Service
 
+> **Changes on 2026-12-31.** These terms change on 2026-12-31. We have updated sections 1 and 3 to cover starting a new account with Google and linking Google to a guest account. [Read the new terms](terms-next-en) · Contact: {{ site.support_email }}
+
 Effective: 2026-12-24 · Terms version: 2026-12-24 · Operator: XRX STUDIO, Inc.
 
 These terms cover your use of Honmadang ("the game"), a game played in a web browser on PC or mobile and run by XRX STUDIO, Inc., a Delaware corporation ("we"). The game is free. Draw odds are covered by [Draw odds](odds-en). Personal data is covered by the [Privacy Policy](privacy-en). The Korean version governs if the two differ.

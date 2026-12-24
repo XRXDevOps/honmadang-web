@@ -8,6 +8,10 @@ other: privacy
 
 # Honmadang Privacy Policy
 
+> **Changes on 2026-12-31.** This policy changes on 2026-12-31. Google sign-in is opening, so we have updated what we receive from players who use Google (Google account ID, email address, name, profile photo URL) and how to delete it. We have also added usage statistics that do not identify anyone to the reasons we use data, and described the sign-in logs kept when you use Google. You can keep using your guest account just as you do now. [Read the new policy](privacy-next-en) · Contact: {{ site.support_email }}
+
+<!-- -->
+
 > **We corrected statements that did not match the facts (2026-12-24).** How we handle data has not changed.
 >
 > - Where IP addresses are kept: not in the logs of our own game servers. They are kept in sign-in session data and sign-in logs, and may also be kept in the access logs of the providers that handle our traffic (sections 1 and 2).
