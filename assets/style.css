@@ -249,9 +249,9 @@ dialog .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}dialog 
 }
 
 /* 게임 화면. 첫 화면의 글꼴과 글자 크기를 따라가지 않게 px로 적는다. */
-body.playing{overflow:hidden}
+body.playing{overflow:hidden}html:has(body.playing){background:#143d36}
 #play{position:fixed;inset:0;background:#143d36;color:#fff9e1;font:17px/1.6 system-ui,"Malgun Gothic",sans-serif;-webkit-text-stroke:0}
-#play button{min-height:44px}
+#play button{min-height:44px;padding:1px 6px}
 #play :focus-visible{outline-color:#ffd586}
 #play iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* 게임의 가로 안내가 비치지 않게 모두 불투명하게 덮는다. */
@@ -269,3 +269,4 @@ body.playing{overflow:hidden}
 #notice button{border-radius:10px;padding:8px 20px}
 #notice .primary{background:#ffd586;color:#2a1c08;font-weight:700}
 #notice .quiet{border:1px solid #fff9e180}
+@media(max-height:480px){#notice{padding:14px 18px}}
