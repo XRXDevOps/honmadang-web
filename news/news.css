@@ -39,7 +39,6 @@ h1{margin:0;font-size:clamp(34px,5vw,46px)}
 #pinned .post{margin-bottom:14px;padding:clamp(22px,4vw,36px);border:2px solid #f6ce83}
 #pinned strong{margin:12px 0 8px;color:#ffd586;font-size:clamp(26px,4vw,32px)}
 #pinned .excerpt{color:#fff9e1;font-size:17px}
-#google{margin:0 0 14px;padding:12px 20px;background:#0d2a2ae6;border:1px dashed #f6ce8399;border-radius:14px;font-size:16px}
 #posts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 #empty{margin:0;padding:44px 20px;background:#143d36f2;border:1px solid #f6ce8380;border-radius:14px;text-align:center;text-wrap:balance}
 

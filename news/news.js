@@ -8,7 +8,6 @@ const TEXT = {
     tabs: "소식 종류",
     all: "전체",
     pinned: "중요",
-    google: "12월 31일부터 구글 계정으로 로그인할 수 있습니다.",
     kinds: { notice: "공지", patch: "패치 노트", maintenance: "점검" },
     empty: {
       all: "아직 소식이 없어요",
@@ -25,7 +24,6 @@ const TEXT = {
     tabs: "News type",
     all: "All",
     pinned: "Important",
-    google: "Starting December 31, you can sign in with Google.",
     kinds: { notice: "Notice", patch: "Patch Notes", maintenance: "Maintenance" },
     empty: {
       all: "No news yet",
@@ -42,7 +40,6 @@ const TEXT = {
     tabs: "お知らせの種類",
     all: "すべて",
     pinned: "重要",
-    google: "12月31日からGoogleアカウントでログインできます。",
     kinds: { notice: "お知らせ", patch: "パッチノート", maintenance: "メンテナンス" },
     empty: {
       all: "まだお知らせはありません",
@@ -59,7 +56,6 @@ const TEXT = {
     tabs: "公告类型",
     all: "全部",
     pinned: "重要",
-    google: "12月31日起可以使用Google账号登录。",
     kinds: { notice: "公告", patch: "更新说明", maintenance: "维护" },
     empty: {
       all: "还没有公告",
@@ -76,7 +72,6 @@ const TEXT = {
     tabs: "公告類型",
     all: "全部",
     pinned: "重要",
-    google: "12月31日起可以使用Google帳號登入。",
     kinds: { notice: "公告", patch: "更新說明", maintenance: "維護" },
     empty: {
       all: "還沒有公告",

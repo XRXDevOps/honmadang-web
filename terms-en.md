@@ -8,16 +8,14 @@ other: terms
 
 # Honmadang Terms of Service
 
-> **Changes on 2026-12-31.** These terms change on 2026-12-31. We have updated sections 1 and 3 to cover starting a new account with Google and linking Google to a guest account. [Read the new terms](terms-next-en) · Contact: {{ site.support_email }}
+Effective: 2026-12-31 · Terms version: 2026-12-31 · Operator: XRX STUDIO, Inc.
 
-Effective: 2026-12-24 · Terms version: 2026-12-24 · Operator: XRX STUDIO, Inc.
-
-These terms cover your use of Honmadang ("the game"), a game played in a web browser on PC or mobile and run by XRX STUDIO, Inc., a Delaware corporation ("we"). The game is free. Draw odds are covered by [Draw odds](odds-en). Personal data is covered by the [Privacy Policy](privacy-en). The Korean version governs if the two differ.
+These terms cover your use of Honmadang ("the game"), a game played in a web browser on PC or mobile and run by XRX STUDIO, Inc., a Delaware corporation ("we"). The game is free. Draw rates are covered by [Draw rates](odds-en). Personal data is covered by the [Privacy Policy](privacy-en). The Korean version governs if the two differ.
 
 ## 1. Consent and age
 
 1. Honmadang is only for players **14 or older**. Players under 14 cannot use it.
-2. On your first visit you must agree to these terms and the Privacy Policy, and check "I am 14 or older", before you can start. We record the time of consent and the terms version.
+2. On your first visit you must agree to these terms and the Privacy Policy, and check "I am 14 or older", before you can start. If you start a new account with Google, or sign in with Google in another browser, we ask for this before you move to Google's screen. We record the time of consent and the terms version.
 3. If we find that a player under 14 used the game by giving a false age, we may stop the account and delete it.
 
 ## 2. Changes to these terms
@@ -27,9 +25,9 @@ These terms cover your use of Honmadang ("the game"), a game played in a web bro
 
 ## 3. Your account
 
-1. A guest account is created on your first visit. Google account linking is coming soon; once it opens, linking lets you continue in other browsers or on other computers.
-2. If you clear your browser data or move to another browser or computer without linking, you may not be able to recover a guest account, and we are not obliged to restore it.
-3. You are responsible for your account and any linked Google account. You may not sell, lend or transfer your account.
+1. On the start page, you can start as a guest or start a new account with Google. If you start as a guest, a guest account is created, and you can link a Google account to it later. Linking does not change your cards, match history or currencies. If you started with or linked Google, you can sign in with the same Google account to continue in other browsers or on other computers. Each Honmadang account can use only one Google account, and each Google account can be used for only one Honmadang account.
+2. If you clear your browser data or move to another browser or computer without linking, you may not be able to recover a guest account, and we are not obliged to restore it. If, without linking your guest account, you start a new account with Google in the same browser, or switch to a Google account already used by another Honmadang account, the guest account in that browser will be gone and its cards, match history and currencies cannot be recovered. The records of the two accounts are not merged. The start page warns you and asks you to confirm first.
+3. You are responsible for your account and for the Google account you started with or linked. There is no feature to unlink Google on its own. You may not sell, lend or transfer your account.
 4. You can delete your account at any time; see [Delete your account](delete-account-en). A deleted account and its cards and currencies cannot be restored.
 5. We may clean up empty guest accounts with no activity for a long time. Before we do, we will set the rule and announce it in the Privacy Policy.
 

@@ -32,8 +32,6 @@
     "deleteMatch": "You cannot delete your account during a match.",
     "cancel": "Cancel",
     "close": "Close",
-    "banner": "Google sign-in opens on 2026-12-31, and our Privacy Policy and Terms of Service will change.",
-    "bannerMore": "Read more",
     "blank": "If the game doesn’t appear, tap “Reload” at the top right.",
     "reload": "Reload"
   },
