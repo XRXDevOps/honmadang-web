@@ -1,0 +1,11 @@
+---
+layout: null
+---
+{
+  "env": "prd",
+  "game": "",
+  "supabase_url": "{{ site.supabase_url }}",
+  "supabase_publishable_key": "{{ site.supabase_publishable_key }}",
+  "support_email": "{{ site.support_email }}",
+  "terms_version": "{{ site.terms_version }}"
+}
