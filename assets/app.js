@@ -61,7 +61,9 @@ function render() {
   notice.hidden = !noticeKey;
   notice.firstElementChild.textContent = noticeKey ? text[noticeKey] : "";
   $("retry").hidden = noticeKey !== "dropped";
-  $("cover").hidden = play.hidden || !screenMode.lost();
+  const turning = screenMode.turning();
+  $("cover").hidden = play.hidden || !(turning || screenMode.lost());
+  $("continue").hidden = turning;
   $("full").hidden = play.hidden || !screenMode.offered();
 }
 const hasConsent = (session) => !!session && session.consent?.version === config.terms_version;

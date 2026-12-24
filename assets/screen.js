@@ -12,8 +12,14 @@ export function detectScreen(nav) {
 export function createScreen({ onChange, doc = document, nav = navigator, view = window }) {
   const kind = doc.fullscreenEnabled ? detectScreen(nav) : "none";
   const usable = kind !== "none", android = kind === "android";
-  let denied = false, entering = false;
-  const lock = async () => { try { await view.screen.orientation.lock("landscape"); } catch { /* 고정을 못 해도 전체 화면은 쓴다 */ } };
+  let denied = false, entering = false, lockFailed = false;
+  const lock = async () => { try { await view.screen.orientation.lock("landscape"); return true; } catch { return false; } };
+  const portrait = () => view.innerWidth / view.innerHeight < 0.75;
+  /** 고정된 뒤 화면이 실제로 돌아갈 때까지 잠깐 기다린다. 그사이 전체 화면이 풀리면 그만둔다. */
+  const turned = async () => {
+    for (let i = 0; i < 24 && portrait() && doc.fullscreenElement; i++) await new Promise((done) => setTimeout(done, 50));
+    if (doc.fullscreenElement) await new Promise((done) => setTimeout(done, 150));
+  };
   const windowed = () => usable && !denied && !entering && !doc.fullscreenElement;
 
   if (usable) doc.addEventListener("fullscreenchange", onChange);
@@ -23,8 +29,10 @@ export function createScreen({ onChange, doc = document, nav = navigator, view =
     onChange();
   });
   return {
-    /** 안드로이드: 다시 누를 때까지 덮어야 하는가 */
-    lost: () => android && windowed(),
+    /** 안드로이드: 다시 누를 때까지 덮어야 하는가. 가로 고정을 못 하는 브라우저는 게임의 가로 안내에 맡긴다. */
+    lost: () => android && !lockFailed && windowed(),
+    /** 안드로이드: 전체 화면과 가로로 바뀌는 중인가. 그사이 게임의 가로 안내가 비치지 않게 덮는다. */
+    turning: () => android && entering && portrait(),
     /** PC: 전체 화면 버튼을 보일 것인가 */
     offered: () => !android && windowed(),
     /** 누른 직후에 불러야 브라우저가 허락한다. 거절되면 버튼도 덮개도 없이 게임을 그대로 둔다. */
@@ -35,7 +43,10 @@ export function createScreen({ onChange, doc = document, nav = navigator, view =
       try {
         if (!doc.fullscreenElement) await doc.documentElement.requestFullscreen({ navigationUI: "hide" });
         denied = false;
-        if (android) await lock();
+        if (android) {
+          lockFailed = !await lock();
+          if (!lockFailed && portrait()) await turned();
+        }
       } catch { denied = true; }
       entering = false;
       onChange();
