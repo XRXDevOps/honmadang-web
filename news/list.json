@@ -4,8 +4,8 @@
     "date": "2026-12-24",
     "kind": "maintenance",
     "title": {
-      "ko": "12월 24일 19시 짧은 서버 점검 안내",
-      "en": "Short Server Maintenance on December 24, 19:00 KST"
+      "ko": "12월 24일 저녁 짧은 서버 점검 안내",
+      "en": "Short Server Maintenance on the Evening of December 24"
     },
     "anchor": "maintenance-1224-2",
     "pinned": true
