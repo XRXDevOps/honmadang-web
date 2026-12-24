@@ -1,7 +1,7 @@
 import { createGuest } from "./guest.js";
 import { createService } from "./service.js";
 import { connectGame } from "./bridge.js";
-import { createScreen } from "./screen.js";
+import { createScreen } from "./screen.js?v=20261224";
 
 const RETRY_MS = 30_000;
 const WAITING = new Set(["moving", "maintenance"]);
