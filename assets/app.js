@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261225c";
-import { coversConsent, createService } from "./service.js?v=20261225c";
-import { connectGame } from "./bridge.js?v=20261225c";
-import { createScreen } from "./screen.js?v=20261225c";
-import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261225c";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226a";
+import { coversConsent, createService } from "./service.js?v=20261226a";
+import { connectGame } from "./bridge.js?v=20261226a";
+import { createScreen } from "./screen.js?v=20261226a";
+import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226a";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -15,7 +15,7 @@ let language = chosenLanguage(), config, guest, service, consent = null;
 let messageKey = null, noticeKey = null;
 const screenMode = createScreen({ onChange: render });
 let run = 0, timer = 0, disconnect = null, frame = null, deleting = false, leaving = 0;
-// 첫 화면이 열릴 때 한 번 읽은 서버 상태와 내 계정. account: { user, status: "loading" | "ready" | "error", info }
+// 첫 화면이 열릴 때 한 번 읽은 서버 상태와 내 계정. account: { user, status: "loading" | "ready" | "unknown" | "error", info }
 let api = null, closed = false, account = null, accountRun = 0;
 
 // 문구 파일을 하나도 받지 못했을 때만 보인다.
@@ -59,14 +59,15 @@ function showAccount(kind, server) {
   const say = (key, values) => Object.entries(values).reduce((line, [name, value]) => line.replace(`{${name}}`, value), text(language, "home.account." + key) ?? "").trim();
   const number = (value) => value.toLocaleString(language);
   const cell = (id, shown) => { $(id).textContent = shown ?? ""; $(id).parentElement.hidden = shown === null; return shown !== null; };
-  $("nickname").textContent = info.nickname;
+  $("nickname").textContent = info.nickname ?? "";
   $("number").textContent = info.number ? "#" + info.number : "";
   const portrait = PORTRAITS + (/^[a-z]+_[a-z0-9]+$/.test(info.portrait) ? info.portrait : DEFAULT_PORTRAIT) + ".webp";
-  if ($("portrait").getAttribute("src") !== portrait) $("portrait").src = portrait;
+  if (info.portrait && $("portrait").getAttribute("src") !== portrait) $("portrait").src = portrait;
+  $("portrait").hidden = !info.portrait;
   const named = (key) => key ? text(language, "home." + key) ?? "" : "";
   // 구글 로그인이 열리기 전에는 랭크도 닫혀 있어 게스트에게 알릴 것이 없다.
   const rank = kind === "guest" ? googleOn() && say("rankLocked", {}) : info.matchesLeft ? say("rankLeft", { n: number(info.matchesLeft) })
-    : info.rank ? say("rank", { tier: named(info.rank.tier), step: named(info.rank.step) }) : "";
+    : named(info.tier) && say("rank", { tier: named(info.tier), step: named(info.step) });   // 가장 높은 등급에는 단계가 없다
   $("rank").textContent = rank || "";
   $("rank").hidden = !rank;
   const cells = [cell("coins", info.coins === null ? null : number(info.coins)),
@@ -83,17 +84,17 @@ async function loadAccount(again = false) {
   if (!saved || closed || config.account_info !== "on") { account = null; return render(); }
   if (account?.status !== "ready" || account.user !== saved.user) account = { user: saved.user, status: "loading" };
   render();
-  let info = null, lost = null;
+  let answer = null, lost = null;
   try {
     if (again) note(await service.addresses());
     if (stale()) return;
     if (closed) return loadAccount();
     const session = api && await guest.token(false, saved.user);
     if (stale()) return;
-    info = session && await service.account(api, session.access);
+    answer = session && await service.account(api, session.access);
   } catch (error) { if (FINAL.has(error.kind)) lost = error.kind; }
   if (stale()) return;
-  account = { user: saved.user, status: info ? "ready" : "error", info };
+  account = { user: saved.user, status: "error", ...answer };
   if (!lost) return render();
   if (!guest.current()) account = null;
   say(lost);

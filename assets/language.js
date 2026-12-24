@@ -1,5 +1,5 @@
 // 첫 화면의 문구. 언어는 pick.js가 정한다.
-import "./pick.js?v=20261225c";   // HTML이 먼저 읽었으면 아무 일도 하지 않는다
+import "./pick.js?v=20261226a";   // HTML이 먼저 읽었으면 아무 일도 하지 않는다
 export const { choose: chosenLanguage, save: saveLanguage } = globalThis.honmadangLanguage;
 const TIMEOUT_MS = 8_000;
 // 이 파일의 버전을 문구 파일에도 붙여, 문구만 예전 것이 섞이지 않게 한다.
