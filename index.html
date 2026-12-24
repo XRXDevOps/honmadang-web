@@ -31,14 +31,14 @@ layout: null
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <link rel="preload" as="image" href="assets/home/p_B13.webp">
-<script src="assets/pick.js?v=20261226a"></script>
-<link rel="stylesheet" href="assets/style.css?v=20261226a">
-<link rel="modulepreload" href="assets/language.js?v=20261226a">
-<link rel="modulepreload" href="assets/guest.js?v=20261226a">
-<link rel="modulepreload" href="assets/service.js?v=20261226a">
-<link rel="modulepreload" href="assets/bridge.js?v=20261226a">
-<link rel="modulepreload" href="assets/screen.js?v=20261226a">
-<script type="module" src="assets/app.js?v=20261226a"></script>
+<script src="assets/pick.js?v=20261226b"></script>
+<link rel="stylesheet" href="assets/style.css?v=20261226b">
+<link rel="modulepreload" href="assets/language.js?v=20261226b">
+<link rel="modulepreload" href="assets/guest.js?v=20261226b">
+<link rel="modulepreload" href="assets/service.js?v=20261226b">
+<link rel="modulepreload" href="assets/bridge.js?v=20261226b">
+<link rel="modulepreload" href="assets/screen.js?v=20261226b">
+<script type="module" src="assets/app.js?v=20261226b"></script>
 </head>
 <body>
 <svg class="vh" aria-hidden="true">
@@ -192,8 +192,10 @@ layout: null
   </footer>
 </div>
 <div id="play" hidden>
+  <p id="blank" hidden data-text="page.blank">게임이 보이지 않으면 오른쪽 위의 「다시 연결」 버튼을 눌러 주세요.</p>
   <div id="cover" hidden><button type="button" id="continue" data-text="page.continue">눌러서 계속</button></div>
   <button type="button" id="full" hidden data-text="page.full">전체 화면</button>
+  <button type="button" id="again" hidden data-text="page.reload">다시 연결</button>
   <div id="notice" class="panel" role="status">
     <p></p>
     <div class="actions">
