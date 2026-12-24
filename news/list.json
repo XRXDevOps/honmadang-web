@@ -7,7 +7,8 @@
       "ko": "구글 로그인 시작과 개인정보처리방침·이용약관 변경 안내",
       "en": "Google Sign-In and Changes to Our Privacy Policy and Terms"
     },
-    "anchor": "notice-google-login-01"
+    "anchor": "notice-google-login-01",
+    "pinned": true
   },
   {
     "id": "notice-survey-01",
