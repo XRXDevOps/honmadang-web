@@ -1,0 +1,9 @@
+title: 혼마당 Honmadang
+description: 우리 옛이야기 카드 게임 혼마당
+lang: ko
+support_email: lap@xrx.studio
+terms_version: "2026-12-24"
+# 브라우저에 공개되는 값만 둔다. sb_secret 키와 service_role 키는 넣지 않는다.
+supabase_url: "https://jkvyjiecuvmavehqqycf.supabase.co"
+supabase_publishable_key: "sb_publishable_m0gddIvqhoEdTdfv5N4nfQ_4hnl7mVE"
+exclude: [README.md]

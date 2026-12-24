@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title }}</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/page.css">
+</head>
+<body>
+<nav><a href="./">혼마당 Honmadang</a><a href="{{ page.other }}" class="lang"><span class="to-en" lang="en">English</span><span class="to-ko" lang="ko">한국어</span></a></nav>
+<main>
+{{ content }}
+</main>
+</body>
+</html>

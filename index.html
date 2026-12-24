@@ -1,0 +1,91 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' {{ site.supabase_url }} https://*.trycloudflare.com; frame-src https://*.trycloudflare.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="origin">
+<meta name="description" content="도깨비, 여우, 저승사자가 카드가 되어 겨루는 무료 웹 카드 게임">
+<meta name="theme-color" content="#143d36">
+<title>혼마당 Honmadang</title>
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preload" href="assets/brand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<div id="home">
+  <header>
+    <div class="languages" role="group" aria-label="언어 / Language">
+      <button type="button" data-language="ko" lang="ko">한국어</button>
+      <button type="button" data-language="en" lang="en">English</button>
+    </div>
+  </header>
+  <main>
+    <div class="brand">
+      <img src="assets/seal.webp" width="320" height="320" alt="">
+      <h1><span lang="ko">혼마당</span><span lang="en">Honmadang</span></h1>
+      <strong class="badge"><span lang="ko">오픈 베타</span><span lang="en">Open Beta</span></strong>
+      <p lang="ko">도깨비, 여우, 저승사자가 카드가 되어 겨룹니다. 웹에서 바로, 무료로.</p>
+      <p lang="en">Dokkaebi, foxes and underworld messengers clash as cards. Free, right in your browser.</p>
+    </div>
+    <form id="entry" class="panel">
+      <p id="message" role="status" hidden></p>
+      <fieldset id="consent">
+        <p class="reset"><span lang="ko">오픈 베타 기간의 기록은 정식 공개 때 초기화될 수 있습니다.</span><span lang="en">Records from the Open Beta may be reset at the official launch.</span></p>
+        <label><input type="checkbox" id="agree">
+          <span lang="ko"><a href="terms" target="_blank" rel="noopener">이용약관</a>과 <a href="privacy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다</span>
+          <span lang="en">I agree to the <a href="terms-en" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy-en" target="_blank" rel="noopener">Privacy Policy</a></span></label>
+        <label><input type="checkbox" id="age">
+          <span lang="ko">만 14세 이상입니다</span><span lang="en">I am 14 or older</span></label>
+      </fieldset>
+      <button id="start" class="primary" disabled><span lang="ko">시작</span><span lang="en">Start</span></button>
+      <p class="note" lang="ko">게스트로 시작합니다. 기록은 이 브라우저에 연결되며, 브라우저 데이터를 지우면 되찾지 못할 수 있습니다.</p>
+      <p class="note" lang="en">You start as a guest. Your progress is tied to this browser and may be lost if you clear its data.</p>
+      <button type="button" id="delete" class="quiet" hidden><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
+      <noscript>자바스크립트를 켜야 시작할 수 있습니다. / Please enable JavaScript to play.</noscript>
+    </form>
+  </main>
+  <footer>
+    <nav lang="ko" aria-label="안내"><a href="news/">소식</a><a href="terms">이용약관</a><a href="privacy">개인정보처리방침</a><a href="odds">뽑기 확률</a><a href="delete-account">계정 삭제 안내</a></nav>
+    <nav lang="en" aria-label="Information"><a href="news/">News</a><a href="terms-en">Terms</a><a href="privacy-en">Privacy</a><a href="odds-en">Draw odds</a><a href="delete-account-en">Account deletion</a></nav>
+    <p>XRX STUDIO, Inc. · <a href="mailto:{{ site.support_email }}">{{ site.support_email }}</a></p>
+  </footer>
+</div>
+<div id="play" hidden>
+  <div id="cover" hidden><button type="button" id="continue"><span lang="ko">눌러서 계속</span><span lang="en">Tap to continue</span></button></div>
+  <div id="notice" class="panel" role="status">
+    <p></p>
+    <div class="actions">
+      <button type="button" id="retry" class="primary" hidden><span lang="ko">다시 연결</span><span lang="en">Reconnect</span></button>
+      <button type="button" id="leave" class="quiet"><span lang="ko">첫 화면</span><span lang="en">Home</span></button>
+    </div>
+  </div>
+</div>
+<dialog id="confirm" class="panel" aria-labelledby="confirm-title">
+  <h2 id="confirm-title"><span lang="ko">계정을 지울까요?</span><span lang="en">Delete your account?</span></h2>
+  <div lang="ko">
+    <p>이 브라우저의 게스트 계정에서 아래 정보가 바로 지워집니다.</p>
+    <ul><li>로그인 정보와 프로필</li><li>카드, 덱, 재화</li><li>전적과 랭크, 보상, 뽑기, 퍼즐 기록</li></ul>
+    <p><strong>지운 계정은 되살릴 수 없습니다.</strong> 대전 중에는 지울 수 없습니다.</p>
+  </div>
+  <div lang="en">
+    <p>These will be deleted right away from the guest account in this browser:</p>
+    <ul><li>Sign-in data and profile</li><li>Cards, decks and currency</li><li>Match, rank, reward, draw and puzzle records</li></ul>
+    <p><strong>Deleted accounts cannot be restored.</strong> You cannot delete your account during a match.</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="erase" class="danger"><span lang="ko">계정 삭제</span><span lang="en">Delete Account</span></button>
+    <button type="button" class="quiet" data-close><span lang="ko">취소</span><span lang="en">Cancel</span></button>
+  </div>
+</dialog>
+<dialog id="document" class="panel">
+  <p><a target="_blank" rel="noopener"></a></p>
+  <div class="actions"><button type="button" class="quiet" data-close><span lang="ko">닫기</span><span lang="en">Close</span></button></div>
+</dialog>
+</body>
+</html>

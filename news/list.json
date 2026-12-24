@@ -1,0 +1,12 @@
+[
+  {
+    "id": "notice-launch-01",
+    "date": "2026-12-24",
+    "kind": "notice",
+    "title": {
+      "ko": "혼마당 오픈 베타 시작",
+      "en": "Honmadang Open Beta Is Live"
+    },
+    "anchor": "notice-launch-01"
+  }
+]
