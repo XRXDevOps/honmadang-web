@@ -6,10 +6,10 @@ nav{display:flex;justify-content:space-between;gap:1rem;max-width:49rem;margin:a
 nav a{padding:8px 0}
 main{max-width:49rem;margin:auto;padding:12px clamp(18px,5vw,44px) 80px}
 h1,h2,h3{line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(28px,5vw,40px);border-top:4px solid #174e48;padding-top:18px}
-h2{margin:36px 0 12px;color:#174e48;font-size:23px}
-a{color:#174e48;font-weight:650;text-underline-offset:.3em}
-a:focus-visible{outline:3px solid #b85b24;outline-offset:2px}
+h1{color:#14151b;font-size:clamp(28px,5vw,40px);border-top:4px solid #b08a4a;padding-top:18px}
+h2{margin:36px 0 12px;color:#76500f;font-size:23px}
+a{color:#76500f;font-weight:650;text-underline-offset:.3em}
+a:focus-visible{outline:3px solid #8f6a2c;outline-offset:2px}
 ul,ol{padding-left:1.4em}
 li{margin:6px 0}
 table{display:block;overflow-x:auto;border-collapse:collapse;font-size:15px;line-height:1.6;margin:14px 0}
