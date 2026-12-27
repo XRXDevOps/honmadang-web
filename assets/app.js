@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226g";
-import { coversConsent, createService } from "./service.js?v=20261226g";
-import { connectGame } from "./bridge.js?v=20261226g";
-import { createScreen } from "./screen.js?v=20261226g";
-import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226g";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226h";
+import { coversConsent, createService } from "./service.js?v=20261226h";
+import { connectGame } from "./bridge.js?v=20261226h";
+import { createScreen } from "./screen.js?v=20261226h";
+import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226h";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -41,7 +41,8 @@ function render() {
   $("message").textContent = messageKey ? phrase(messageKey).replace("{email}", config?.support_email ?? "") : "";
   notice.hidden = !noticeKey;
   notice.firstElementChild.textContent = noticeKey ? phrase(noticeKey) : "";
-  $("retry").hidden = noticeKey !== "dropped";
+  $("retry").hidden = noticeKey !== "dropped" && noticeKey !== "silent";
+  $("retry").textContent = text(language, noticeKey === "silent" ? "status.retry" : "page.reconnect") ?? $("retry").textContent;
   const turning = screenMode.turning();
   $("cover").hidden = play.hidden || !(turning || screenMode.lost());
   $("continue").hidden = turning;
@@ -196,7 +197,7 @@ async function enter() {
     device: matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop",
     getToken: (force) => guest.token(force, session.user),
     onReady() { clearTimeout(timer); tell(null); frame.focus(); },
-    onSilent: () => wait("moving"),
+    onSilent: () => wait("silent"),   // 늦게라도 ready가 오면 onReady가 안내를 지우고 이어 간다
     onLost: () => tell("dropped"),
     onDocument: openDocument,
     accountLink: googleOn() && !session.google, onLink: linkFromGame,
