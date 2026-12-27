@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226f";
-import { coversConsent, createService } from "./service.js?v=20261226f";
-import { connectGame } from "./bridge.js?v=20261226f";
-import { createScreen } from "./screen.js?v=20261226f";
-import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226f";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226g";
+import { coversConsent, createService } from "./service.js?v=20261226g";
+import { connectGame } from "./bridge.js?v=20261226g";
+import { createScreen } from "./screen.js?v=20261226g";
+import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226g";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -189,7 +189,7 @@ async function enter() {
   frame.title = "혼마당 Honmadang";
   frame.allow = "autoplay; fullscreen; gamepad";
   frame.referrerPolicy = "origin";
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");   // 게임 안에서 연 소식의 새 창 링크
   play.append(frame);
   disconnect = connectGame({
     frame, origin: game, language, earlyMs: guest.earlyMs,
