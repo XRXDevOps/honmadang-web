@@ -4,13 +4,13 @@ const PROTOCOL = "webgame-platform", VERSION = 1, READY_MS = 20_000;
 /**
  * 메시지는 이 iframe의 창과 게임 출처에서 온 것만 받고, 보낼 때도 게임 출처를 정확히 지정한다.
  * getToken(force)은 { access, expires }를 준다.
+ * accountLink는 구글로 연동할 수 있으면 true, 이미 구글 계정이면 false, 구글 로그인이 꺼져 있으면 넘기지 않는다.
  * onLanguage(value)는 받아들인 언어를 돌려준다. 모르는 값이면 null.
  */
-export function connectGame({ host = window, frame, origin, language, device, accountLink = false, getToken, earlyMs,
+export function connectGame({ host = window, frame, origin, language, device, accountLink, getToken, earlyMs,
   onReady, onSilent, onLost, onDocument, onLink, onLanguage, onTokenError, now = () => Date.now() }) {
-  const link = accountLink ? { accountLink: true } : {};   // 켰을 때만 보낸다. 게임은 이 값이 있어야 연동 단추를 보인다
   // keepsLanguage: 게임에서 바꾼 언어를 이 화면이 받아 저장한다는 표시
-  const about = () => ({ language, device, keepsLanguage: true, ...link });
+  const about = () => ({ language, device, keepsLanguage: true, ...typeof accountLink === "boolean" && { accountLink } });
   let started = false, closed = false, renewal = 0, attempt = 0;
   const silent = host.setTimeout(() => onSilent?.(), READY_MS);
   const post = (type, body) => frame.contentWindow?.postMessage(
