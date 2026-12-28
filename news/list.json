@@ -1,5 +1,16 @@
 [
   {
+    "id": "maintenance-newui",
+    "date": "2026-12-28",
+    "kind": "maintenance",
+    "title": {
+      "ko": "새 화면으로 바꾸는 짧은 서버 점검 안내",
+      "en": "Short Server Maintenance for Our New Look"
+    },
+    "anchor": "maintenance-newui",
+    "pinned": true
+  },
+  {
     "id": "maintenance-1225",
     "date": "2026-12-25",
     "kind": "maintenance",
