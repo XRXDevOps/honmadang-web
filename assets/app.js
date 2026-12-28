@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226h";
-import { coversConsent, createService } from "./service.js?v=20261226h";
-import { connectGame } from "./bridge.js?v=20261226h";
-import { createScreen } from "./screen.js?v=20261226h";
-import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226h";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261231j";
+import { coversConsent, createService } from "./service.js?v=20261231j";
+import { connectGame } from "./bridge.js?v=20261231j";
+import { createScreen } from "./screen.js?v=20261231j";
+import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261231j";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -14,6 +14,10 @@ const home = $("home"), play = $("play"), notice = $("notice"), agree = $("agree
 let language = chosenLanguage(), config, guest, service, consent = null;
 let messageKey = null, noticeKey = null;
 const screenMode = createScreen({ onChange: render });
+// 휴대폰을 잠갔다 풀면 게임이 빈 화면으로 죽어 있을 수 있는데 여기서는 알 길이 없다. 그래서 돌아온 뒤에는
+// 구석에 다시 연결 버튼을 두고, 게임이 비었을 때만 비쳐 보이는 안내를 게임 뒤에 둔다. 캐시에 남은 예전 HTML에는 둘 다 없다.
+const again = $("again") ?? document.createElement("button"), blank = $("blank") ?? document.createElement("p");
+let back = false;
 let run = 0, timer = 0, disconnect = null, frame = null, deleting = false, leaving = 0;
 // 첫 화면이 열릴 때 한 번 읽은 서버 상태와 내 계정. account: { user, status: "loading" | "ready" | "unknown" | "error", info }
 let api = null, closed = false, account = null, accountRun = 0;
@@ -47,6 +51,7 @@ function render() {
   $("cover").hidden = play.hidden || !(turning || screenMode.lost());
   $("continue").hidden = turning;
   $("full").hidden = play.hidden || !screenMode.offered();
+  again.hidden = blank.hidden = !back || !$("cover").hidden || !!noticeKey;
 }
 /**
  * 「내 계정」. data-when의 낱말이 모두 맞는 칸만 보인다.
@@ -140,6 +145,7 @@ function closeGame() {
   disconnect?.();
   frame?.remove();
   disconnect = frame = null;
+  back = false;
 }
 function showHome(key = null) {
   closeGame();
@@ -200,7 +206,7 @@ async function enter() {
     onSilent: () => wait("silent"),   // 늦게라도 ready가 오면 onReady가 안내를 지우고 이어 간다
     onLost: () => tell("dropped"),
     onDocument: openDocument,
-    accountLink: googleOn() && !session.google, onLink: linkFromGame,
+    accountLink: googleOn() ? !session.google : undefined, onLink: linkFromGame,
     onLanguage: languageFromGame,
     onTokenError(error) { if (FINAL.has(error.kind)) leave(error.kind); }
   });
@@ -350,11 +356,17 @@ async function deleteAccount(owner) {
   say(result);
 }
 
-/** 키보드나 주소창이 화면을 줄여도 게임이 보이는 영역에 맞는다. */
+/** 키보드나 주소창이 화면을 줄여도 게임이 보이는 영역에 맞는다. 잠금 직후의 0 크기는 쓰지 않는다. */
 function fit() {
   const v = window.visualViewport;
-  if (v) Object.assign(play.style, { width: v.width + "px", height: v.height + "px",
+  if (v?.width > 0 && v.height > 0) Object.assign(play.style, { width: v.width + "px", height: v.height + "px",
     left: v.offsetLeft + "px", top: v.offsetTop + "px", right: "auto", bottom: "auto" });
+}
+
+/** 잠금 해제나 회전 뒤에는 새 크기가 늦게 정해지는 기기가 있어 몇 번 더 맞춘다. */
+function refit() {
+  fit();
+  for (const ms of [100, 300, 800]) setTimeout(fit, ms);
 }
 
 /** 게임에서 바꾼 언어를 첫 화면도 쓴다. 게임은 다시 켜지 않는다. */
@@ -430,8 +442,21 @@ async function boot() {
   };
   $("reload").onclick = () => loadAccount(true);
   $("retry").onclick = enter;
-  $("continue").onclick = $("full").onclick = async () => { await screenMode.enter(); frame?.focus(); };
+  $("continue").onclick = $("full").onclick = async () => {
+    await screenMode.enter();
+    refit();
+    frame?.focus();
+  };
+  again.onclick = enter;
+  if (screenMode.android) document.addEventListener("visibilitychange", () => {
+    if (document.hidden || play.hidden || !frame) return;
+    back = true;
+    render();
+    refit();
+  });
   document.addEventListener("visibilitychange", () => { if (!document.hidden && closed && play.hidden) openHome(); });
+  document.addEventListener("fullscreenchange", refit);
+  window.addEventListener("resize", refit);
   $("leave").onclick = () => leave(null);
   window.addEventListener("popstate", () => {
     if (history.state?.play && hasConsent(guest.current())) enter();

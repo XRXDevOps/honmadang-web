@@ -17,7 +17,6 @@ layout: null
 2. 아래 article 목록에 id가 anchor와 같은 article을 넣고, 언어마다 div lang을 둔다. 번역이 없는 언어는 영어 글과 제목을 보인다.
    목록 요약으로 쓸 문장은 span class="summary"로 감싼다. 없으면 첫 문단을 쓴다.
    크게 보일 링크에는 class="action"을 붙인다.
-3. 구글 로그인이 실제로 열리면 id="google" 문단과 news.js 사전의 google 문구를 지운다.
 언어 추가: news.js의 TEXT에 사전을 더하고, list.json title과 article에 같은 언어를 넣는다.
 {% endcomment %}
 {% capture list %}{% include_relative list.json %}{% endcapture %}<!doctype html>
@@ -30,10 +29,10 @@ layout: null
 <title>혼마당 · 새 소식</title>
 <meta name="description" content="한국 설화 카드 게임 혼마당의 공지, 패치 노트, 점검 안내">
 <link rel="canonical" href="https://honmadang.com/news/">
-<script src="../assets/pick.js?v=20261226h"></script>
-<script src="news.js?v=20261226h"></script>
+<script src="../assets/pick.js?v=20261231j"></script>
+<script src="news.js?v=20261231j"></script>
 <link rel="icon" href="../assets/icon-192.png">
-<link rel="stylesheet" href="news.css?v=20261226h">
+<link rel="stylesheet" href="news.css?v=20261231j">
 </head>
 <body>
 <main data-list="{{ list | escape }}">
@@ -44,7 +43,6 @@ layout: null
 <div id="list" class="ui">
 <div id="tabs" role="group"></div>
 <div id="pinned"></div>
-<p id="google" data-text="google"></p>
 <ul id="posts"></ul>
 <p id="empty" role="status" hidden></p>
 </div>
@@ -184,9 +182,9 @@ layout: null
 <h3>언제부터인가요</h3>
 <p>2026-12-31부터입니다. 바뀌는 글 전체는 여기에서 볼 수 있습니다.</p>
 <ul>
-<li><a href="../privacy-next">개인정보처리방침</a></li>
-<li><a href="../terms-next">이용약관</a></li>
-<li><a href="../delete-account-next">계정 삭제 안내</a></li>
+<li><a href="../privacy">개인정보처리방침</a></li>
+<li><a href="../terms">이용약관</a></li>
+<li><a href="../delete-account">계정 삭제 안내</a></li>
 </ul>
 <p>지금 이용하시는 분은 동의를 다시 하지 않아도 이어서 할 수 있습니다. 새로 시작하는 분은 새 약관과 방침에 동의한 뒤 시작합니다. 다른 브라우저에서 구글 계정으로 로그인하거나 로그아웃한 뒤 다시 로그인할 때도 동의와 나이 확인을 받습니다.</p>
 <p>바뀌는 내용을 원하지 않으면 시행 전이나 뒤 언제든 첫 화면에서 계정을 지울 수 있습니다.</p>
@@ -214,9 +212,9 @@ layout: null
 <h3>When</h3>
 <p>From 2026-12-31. You can read the full new texts here.</p>
 <ul>
-<li><a href="../privacy-next-en">Privacy Policy</a></li>
-<li><a href="../terms-next-en">Terms of Service</a></li>
-<li><a href="../delete-account-next-en">Delete your account</a></li>
+<li><a href="../privacy-en">Privacy Policy</a></li>
+<li><a href="../terms-en">Terms of Service</a></li>
+<li><a href="../delete-account-en">Delete your account</a></li>
 </ul>
 <p>If you already play, you can continue without agreeing again. New players agree to the new terms and policy before they start. We also ask for consent and an age check when you sign in with Google in another browser, or sign in again after signing out.</p>
 <p>If you do not want these changes, you can delete your account on the start page at any time, before or after they take effect.</p>
