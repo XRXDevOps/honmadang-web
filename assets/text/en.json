@@ -35,6 +35,7 @@
     "loading": "Getting the game ready.",
     "maintenance": "Under maintenance. Please come back soon.",
     "moving": "Updating the server address. Please wait.",
+    "silent": "Could not connect to the game. Please check your internet connection.",
     "limited": "Please try again in a moment.",
     "closed": "The game cannot be started right now. Please contact us at the email below.",
     "lost": "We could not find your saved account, so you are back on the home screen. You can start again.",

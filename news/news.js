@@ -94,6 +94,8 @@ document.documentElement.lang = language;
 document.documentElement.classList.add("js");
 document.title = text.title;
 
+// 게임 위에 겹쳐 열렸는가
+const inGame = self !== top;
 let posts = [], kind = "all", listTop = 0, opened = null;
 const byId = (id) => document.getElementById(id);
 const translated = (values) => values[language] ?? values.en ?? values.ko;
@@ -170,7 +172,8 @@ function route() {
 function goBack(event) {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
-  if (history.state?.fromList) {
+  // 게임 안에서 history.back()을 쓰면 iframe의 load가 다시 나서 게임이 소식을 닫는다.
+  if (history.state?.fromList && !inGame) {
     history.back();
   } else {
     // 게임이나 다른 곳에서 글 주소로 바로 들어온 경우에는 이 자리를 목록으로 바꾼다.
@@ -182,6 +185,14 @@ function goBack(event) {
 addEventListener("DOMContentLoaded", () => {
   history.scrollRestoration = "manual";
   for (const node of document.querySelectorAll("[data-text]")) node.textContent = text[node.dataset.text];
+  // 게임 안에서 첫 화면이 또 열리지 않게 한다. 글 속 링크는 새 창으로 연다.
+  if (inGame) {
+    document.querySelector("a.home").hidden = true;
+    for (const link of document.querySelectorAll('article a:not([href^="#"])')) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+  }
   const bodies = new Map([...document.querySelectorAll("article")].map((article) => [article.id, chooseBody(article)]));
   posts = JSON.parse(document.querySelector("main").dataset.list)
     .filter((post) => bodies.get(post.anchor))

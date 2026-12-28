@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226c";
-import { coversConsent, createService } from "./service.js?v=20261226c";
-import { connectGame } from "./bridge.js?v=20261226c";
-import { createScreen } from "./screen.js?v=20261226c";
-import { applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226c";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261226h";
+import { coversConsent, createService } from "./service.js?v=20261226h";
+import { connectGame } from "./bridge.js?v=20261226h";
+import { createScreen } from "./screen.js?v=20261226h";
+import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261226h";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -41,7 +41,8 @@ function render() {
   $("message").textContent = messageKey ? phrase(messageKey).replace("{email}", config?.support_email ?? "") : "";
   notice.hidden = !noticeKey;
   notice.firstElementChild.textContent = noticeKey ? phrase(noticeKey) : "";
-  $("retry").hidden = noticeKey !== "dropped";
+  $("retry").hidden = noticeKey !== "dropped" && noticeKey !== "silent";
+  $("retry").textContent = text(language, noticeKey === "silent" ? "status.retry" : "page.reconnect") ?? $("retry").textContent;
   const turning = screenMode.turning();
   $("cover").hidden = play.hidden || !(turning || screenMode.lost());
   $("continue").hidden = turning;
@@ -167,7 +168,7 @@ async function enter() {
   home.hidden = true;
   play.hidden = false;
   document.body.classList.add("playing");
-  color("#143d36");
+  color("#14151b");
   accountRun++;   // 첫 화면의 계정 읽기는 그만둔다
   messageKey = null;
   if (!WAITING.has(noticeKey)) tell("loading");
@@ -189,17 +190,18 @@ async function enter() {
   frame.title = "혼마당 Honmadang";
   frame.allow = "autoplay; fullscreen; gamepad";
   frame.referrerPolicy = "origin";
-  frame.setAttribute("sandbox", "allow-scripts allow-same-origin");
+  frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox");   // 게임 안에서 연 소식의 새 창 링크
   play.append(frame);
   disconnect = connectGame({
     frame, origin: game, language, earlyMs: guest.earlyMs,
     device: matchMedia("(pointer: coarse)").matches ? "mobile" : "desktop",
     getToken: (force) => guest.token(force, session.user),
     onReady() { clearTimeout(timer); tell(null); frame.focus(); },
-    onSilent: () => wait("moving"),
+    onSilent: () => wait("silent"),   // 늦게라도 ready가 오면 onReady가 안내를 지우고 이어 간다
     onLost: () => tell("dropped"),
     onDocument: openDocument,
     accountLink: googleOn() && !session.google, onLink: linkFromGame,
+    onLanguage: languageFromGame,
     onTokenError(error) { if (FINAL.has(error.kind)) leave(error.kind); }
   });
   frame.src = game + "/";
@@ -355,6 +357,14 @@ function fit() {
     left: v.offsetLeft + "px", top: v.offsetTop + "px", right: "auto", bottom: "auto" });
 }
 
+/** 게임에서 바꾼 언어를 첫 화면도 쓴다. 게임은 다시 켜지 않는다. */
+function languageFromGame(value) {
+  const next = acceptLanguage?.(value) ?? null;   // 캐시에 남은 예전 pick.js에는 없다
+  if (!next) return null;
+  saveLanguage(next);
+  if (next !== language) showLanguage(next);
+  return next;
+}
 async function showLanguage(value) {
   language = value;
   await loadText(value);
