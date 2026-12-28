@@ -5,7 +5,10 @@
     "kind": "notice",
     "title": {
       "ko": "구글 로그인이 열렸어요",
-      "en": "Google Sign-In Is Here"
+      "en": "Google Sign-In Is Here",
+      "ja": "Googleログインが始まりました",
+      "zh-Hans": "Google登录现已上线",
+      "zh-Hant": "Google登入現已上線"
     },
     "anchor": "notice-google-login-02",
     "pinned": true
@@ -16,7 +19,10 @@
     "kind": "maintenance",
     "title": {
       "ko": "혼마당이 새 화면으로 바뀌었어요",
-      "en": "Honmadang Has a New Look"
+      "en": "Honmadang Has a New Look",
+      "ja": "Honmadangが新しくなりました",
+      "zh-Hans": "Honmadang焕然一新",
+      "zh-Hant": "Honmadang煥然一新"
     },
     "anchor": "maintenance-newui"
   },
@@ -26,7 +32,10 @@
     "kind": "maintenance",
     "title": {
       "ko": "12월 25일 새벽 서버 점검을 마쳤습니다",
-      "en": "December 25 Maintenance Is Complete"
+      "en": "December 25 Maintenance Is Complete",
+      "ja": "12月25日のメンテナンスが完了しました",
+      "zh-Hans": "12月25日维护已完成",
+      "zh-Hant": "12月25日維護已完成"
     },
     "anchor": "maintenance-1225"
   },
@@ -36,7 +45,10 @@
     "kind": "maintenance",
     "title": {
       "ko": "12월 24일 저녁 서버 점검을 마쳤습니다",
-      "en": "December 24 Evening Maintenance Is Complete"
+      "en": "December 24 Evening Maintenance Is Complete",
+      "ja": "12月24日夜のメンテナンスが完了しました",
+      "zh-Hans": "12月24日晚间维护已完成",
+      "zh-Hant": "12月24日晚間維護已完成"
     },
     "anchor": "maintenance-1224-2"
   },
@@ -46,7 +58,10 @@
     "kind": "maintenance",
     "title": {
       "ko": "12월 24일 서버 점검을 마쳤습니다",
-      "en": "December 24 Server Maintenance Is Complete"
+      "en": "December 24 Server Maintenance Is Complete",
+      "ja": "12月24日のサーバーメンテナンスが完了しました",
+      "zh-Hans": "12月24日服务器维护已完成",
+      "zh-Hant": "12月24日伺服器維護已完成"
     },
     "anchor": "maintenance-1224"
   },
@@ -56,7 +71,10 @@
     "kind": "notice",
     "title": {
       "ko": "구글 로그인 시작과 개인정보처리방침·이용약관 변경 안내",
-      "en": "Google Sign-In and Changes to Our Privacy Policy and Terms"
+      "en": "Google Sign-In and Changes to Our Privacy Policy and Terms",
+      "ja": "Googleログインの導入と、プライバシーポリシー・利用規約の変更について",
+      "zh-Hans": "Google登录上线及隐私政策、服务条款变更",
+      "zh-Hant": "Google登入上線及隱私權政策、服務條款變更"
     },
     "anchor": "notice-google-login-01"
   },
@@ -66,7 +84,10 @@
     "kind": "notice",
     "title": {
       "ko": "오픈 베타 설문에 참여해 주세요",
-      "en": "Take Our Open Beta Survey"
+      "en": "Take Our Open Beta Survey",
+      "ja": "オープンベータのアンケートにご協力ください",
+      "zh-Hans": "欢迎参与公测问卷调查",
+      "zh-Hant": "歡迎參與公測問卷調查"
     },
     "anchor": "notice-survey-01"
   },
