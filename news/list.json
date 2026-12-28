@@ -4,11 +4,10 @@
     "date": "2026-12-28",
     "kind": "maintenance",
     "title": {
-      "ko": "새 화면으로 바꾸는 짧은 서버 점검 안내",
-      "en": "Short Server Maintenance for Our New Look"
+      "ko": "혼마당이 새 화면으로 바뀌었어요",
+      "en": "Honmadang Has a New Look"
     },
-    "anchor": "maintenance-newui",
-    "pinned": true
+    "anchor": "maintenance-newui"
   },
   {
     "id": "maintenance-1225",
