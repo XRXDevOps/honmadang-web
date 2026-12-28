@@ -10,5 +10,6 @@ layout: null
   "terms_version": "{{ site.terms_version }}",
   "terms_minimum": "{{ site.terms_minimum }}",
   "google_login": "{{ site.google_login }}",
+  "ranked": "{{ site.ranked }}",
   "account_info": "{{ site.account_info }}"
 }

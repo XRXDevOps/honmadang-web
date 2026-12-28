@@ -10,6 +10,8 @@ supabase_url: "https://jkvyjiecuvmavehqqycf.supabase.co"
 supabase_publishable_key: "sb_publishable_m0gddIvqhoEdTdfv5N4nfQ_4hnl7mVE"
 # 구글 버튼: "on"일 때만 보인다.
 google_login: "on"
+# 첫 화면 「내 계정」의 랭크 줄: "on"일 때만 보인다. 서버에서 랭크를 열 때 함께 "on"으로 바꾼다.
+ranked: "off"
 # 첫 화면과 소식에서 고를 수 있는 언어. 공개된 게임이 지원하는 언어만 적는다. 모두 켜면 "ko en ja zh-Hans zh-Hant".
 languages: "ko en ja zh-Hans zh-Hant"
 # 첫 화면의 「내 계정」에 닉네임, 엽전, 카드 수를 불러온다. 서버에 GET /api/me/summary가 있어야 한다. 끄려면 "off".

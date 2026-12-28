@@ -1,8 +1,8 @@
-import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261231j";
-import { coversConsent, createService } from "./service.js?v=20261231j";
-import { connectGame } from "./bridge.js?v=20261231j";
-import { createScreen } from "./screen.js?v=20261231j";
-import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261231j";
+import { createGuest, isInApp, takeReturn } from "./guest.js?v=20261231k";
+import { coversConsent, createService } from "./service.js?v=20261231k";
+import { connectGame } from "./bridge.js?v=20261231k";
+import { createScreen } from "./screen.js?v=20261231k";
+import { acceptLanguage, applyText, chosenLanguage, documentAddress, loadText, root, saveLanguage, showPage, text } from "./language.js?v=20261231k";
 
 const returned = takeReturn();   // 다른 일을 하기 전에 주소부터 지운다
 const RETRY_MS = 30_000;
@@ -72,7 +72,7 @@ function showAccount(kind, server) {
   $("portrait").hidden = !info.portrait;
   const named = (key) => key ? text(language, "home." + key) ?? "" : "";
   // 구글 로그인이 열리기 전에는 랭크도 닫혀 있어 게스트에게 알릴 것이 없다.
-  const rank = kind === "guest" ? googleOn() && say("rankLocked", {}) : info.matchesLeft ? say("rankLeft", { n: number(info.matchesLeft) })
+  const rank = config.ranked !== "on" ? "" : kind === "guest" ? googleOn() && say("rankLocked", {}) : info.matchesLeft ? say("rankLeft", { n: number(info.matchesLeft) })
     : named(info.tier) && say("rank", { tier: named(info.tier), step: named(info.step) });   // 가장 높은 등급에는 단계가 없다
   $("rank").textContent = rank || "";
   $("rank").hidden = !rank;
