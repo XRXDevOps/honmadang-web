@@ -1,5 +1,18 @@
 [
   {
+    "id": "patch-1229",
+    "date": "2026-12-29",
+    "kind": "patch",
+    "title": {
+      "ko": "홍길동의 「막아서기 무시」를 고쳤어요",
+      "en": "Fixed: Hong Gildong Now Always Ignores Guard",
+      "ja": "ホン・ギルドンの「通せんぼ無視」を修正しました",
+      "zh-Hans": "已修复洪吉童的“无视拦路”",
+      "zh-Hant": "已修復洪吉童的「無視攔路」"
+    },
+    "anchor": "patch-1229"
+  },
+  {
     "id": "maintenance-newui",
     "date": "2026-12-28",
     "kind": "maintenance",
